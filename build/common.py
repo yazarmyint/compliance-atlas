@@ -406,6 +406,14 @@ MAINTENANCE = [
              "scripted clients, so read it in a browser. Added in pass 3 (2026-11-14), when the "
              "build gained the rule that every shipped framework has a currency trigger. The version "
              "was last confirmed at authoring in July 2026; this trigger has never been executed."},
+    {"id": "TRG-ISO42001-VERSION", "type": "framework", "framework": "iso-42001", "cadence_days": 365,
+     "title": "ISO/IEC 42001 edition and amendments",
+     "next_review": "2027-11-27", "last_executed": "2026-11-27",
+     "affects": [], "rows": [],
+     "note": "Confirm on iso.org that ISO/IEC 42001:2023 is still the current edition and that no amendment or "
+             "revision has been published. iso.org refuses scripted clients, so read it in a browser. At authoring "
+             "(2026-11-27) the edition was taken from Microsoft's ISO 42001 offering page and the Compliance Manager "
+             "regulations list, both naming the 2023 edition; the iso.org page itself was not read."},
     {"id": "TRG-SOC2-TSC-VERSION", "type": "framework", "framework": "soc-2", "cadence_days": 365,
      "title": "SOC 2 Trust Services Criteria revision",
      "next_review": "2027-02-12", "last_executed": None,
@@ -734,6 +742,18 @@ MAINTENANCE = [
     # it gets reconsidered. Full rationale, both drafted entries, and the demand
     # thresholds live in FRAMEWORK-SELECTION.md (Session 13); these notes stay compact
     # and point there so the criteria are recorded in one place, not two.
+    {"id": "TRG-AI-LICENSING", "type": "licensing", "cadence_days": 90,
+     "title": "AI and agent licensing: DLP for Copilot, Agent 365 gating, Purview agentic workloads",
+     "next_review": "2027-02-25", "last_executed": "2026-11-27",
+     "affects": [("LIC", "dlp_copilot"), ("ENTRA_LIC", "agent_ca"), ("ENTRA_GOV", "agent")],
+     "rows": ["42001-a-9-2-dlp", "42001-a-4-2-entra"],
+     "note": "Written 2026-11-27 (Session 25). Agent licensing moved twice in 2026 (Microsoft 365 E7 GA May 1; "
+             "Defender agent posture to Agent 365 July 1), so this runs on a 90-day clock. Re-read the Purview "
+             "service description's DLP for Microsoft Copilot section, the Entra licensing article's Agent ID and "
+             "Conditional Access sections, and the Agent 365 service description's feature-availability table. "
+             "Also check the service description's agentic-workloads section: on 2026-11-27 it said those workloads "
+             "\"will be supported by\" E7 and Agent 365. Once that is present tense, decide whether any AI row "
+             "should rest on it."},
     {"id": "TRG-EU-AI-ACT", "type": "watch", "cadence_days": None,
      "title": "EU AI Act: decide whether it becomes a framework module or stays out",
      "next_review": "2027-06-01", "last_executed": "2026-11-27",
@@ -821,7 +841,8 @@ GOV_BASELINE = {
 REVERIFIED_GOV_PASSES = [
     # 2026-11-27: Defender for Cloud support matrix (page updated 2026-11-24), fetched for the Section K
     # rows. Two claims in MDC_GOV['gaps'] had gone stale and were corrected; MDC_GOV['ai'] was written.
-    ("2026-11-27", {("MDC_GOV", "gaps"), ("MDC_GOV", "ai")}),
+    # Same day, Session 25: ENTRA_GOV['agent'] written from the Agent 365 service description.
+    ("2026-11-27", {("MDC_GOV", "gaps"), ("MDC_GOV", "ai"), ("ENTRA_GOV", "agent")}),
 ]
 
 
@@ -1074,6 +1095,8 @@ LIC = {
     "dlp_core": "DLP for Exchange/SharePoint/OneDrive: Microsoft 365 E5/A5/G5/E3/A3/G3 or Business Premium; also Office 365 E5/A5/G5/E3/A3/G3, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, SharePoint Online Plan 2, OneDrive for Business (Plan 2), or Exchange Online Plan 2",
     "dlp_teams": "DLP for Teams: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance (the service description lists an Office 365 E5/A5/G5 column for this feature but does not mark it included)",
     "dlp_endpoint": "Endpoint DLP: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance (no Office 365 path; Endpoint DLP is Microsoft 365 only)",
+    # Added 2026-11-27 (Session 25) from the service description's "DLP for Microsoft Copilot" section, read that day.
+    "dlp_copilot": "DLP for Microsoft Copilot and Copilot Chat: DLP that safeguards prompts is available to every user of Microsoft Copilot and Copilot Chat, Business and Enterprise plans included; DLP that restricts Copilot from processing files and emails needs Microsoft 365 E5/A5, Office 365 E5/A5, Microsoft Purview Suite/EDU/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5 Information Protection and Governance",
     "retention_basic": "Org/location-wide retention policies & manual retention labels: Microsoft 365 E5/A5/G5/E3/A3/G3 or Business Premium; also Office 365 E5/A5/G5/E3/A3/G3, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
     "retention_advanced": "Adaptive scopes / auto-apply retention: Microsoft 365 E5/A5/G5, Office 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
     "records": "Records Management (file plan, record declaration, disposition review): Microsoft 365 E5/A5/G5, Office 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
@@ -1123,6 +1146,13 @@ URLS = {
     # is still a distinct licensed thing in the portal, and SOLUTIONS["DSPM for AI"] correctly keeps the
     # classic article as its own documentation. See docs/MAINTENANCE.md for the retirement trigger.
     "customer_key": "https://learn.microsoft.com/purview/customer-key-overview",
+    # AI pages added 2026-11-27 (Session 25, ISO/IEC 42001).
+    "dlp_copilot": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+    "ai_copilot": "https://learn.microsoft.com/purview/ai-m365-copilot",
+    "ai_agents": "https://learn.microsoft.com/purview/ai-agents",
+    "cc_ai": "https://learn.microsoft.com/purview/communication-compliance-copilot",
+    "irm_templates": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
+    "cm_ai": "https://learn.microsoft.com/purview/compliance-manager-assessments",
     "sd": SD,
     "gcch": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/plan-for-microsoft-purview-gcc-high-deployments",
 }
@@ -1449,6 +1479,8 @@ ENTRA_LIC = {
     "gov_core": "Access reviews & entitlement management (baseline capabilities previously GA in Entra ID P2): Microsoft Entra ID P2; advanced governance requires the Microsoft Entra ID Governance SKU or Microsoft Entra Suite.",
     "gov_lcw": "Lifecycle Workflows: Microsoft Entra ID Governance SKU or Microsoft Entra Suite (not included in standalone Entra ID P2).",
     "free": "Included with Microsoft Entra ID Free (all Microsoft cloud subscriptions).",
+    # Added 2026-11-27 (Session 25) from the Entra licensing article and the Conditional Access for agents page.
+    "agent_ca": "Conditional Access for agents through Microsoft Entra Agent ID: Microsoft 365 E7 (which includes Microsoft Agent 365 and Microsoft Entra Suite), or a Microsoft Agent 365 license paired with at least Microsoft Entra ID P1 or Microsoft 365 E3; agent risk-based policies need Microsoft Entra ID P2 or Microsoft 365 E5 with Agent 365. Agent 365 is an add-on to Microsoft 365 E5/A5 and Business Premium, or to Microsoft Defender Suite with Microsoft Purview Suite.",
 }
 
 ENTRA_URLS = {
@@ -1469,6 +1501,9 @@ ENTRA_URLS = {
     "gov_feature": "https://learn.microsoft.com/entra/identity/authentication/feature-availability",
     "sspr": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks",
     "rbac": "https://learn.microsoft.com/entra/identity/role-based-access-control/custom-overview",
+    "agent_id": "https://learn.microsoft.com/entra/agent-id/what-is-microsoft-entra-agent-id",
+    "agent_ca": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+    "agent365_sd": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
 }
 
 # Entra government-cloud notes (verified against the Entra feature-availability page, 2026-07-17).
@@ -1478,6 +1513,8 @@ ENTRA_GOV = {
     "id_protection": "ID Protection risk detections, risky-account investigation, and SIEM connectivity: available in Azure Government; Microsoft Entra threat-intelligence detection is not available in gov clouds.",
     "pim": "Privileged Identity Management: available in Azure Government (GCC/GCC High/DoD).",
     "gov": "Access reviews, entitlement management, PIM, and Lifecycle Workflows (Microsoft Entra ID Governance): available in GCC, GCC High, and DoD.",
+    # Added 2026-11-27 (Session 25) from the Agent 365 service description's feature-availability table.
+    "agent": "Microsoft Entra Agent ID: available in GCC per the Agent 365 service description, which does not state GCC High or DoD availability. Agent 365 met FedRAMP High controls on Oct 1, 2026, with final authorization pending, so confirm agent features per tenant before relying on them in GCC High or DoD.",
 }
 
 # Intune licensing strings — from the Microsoft Intune licensing article + advanced-capabilities
@@ -1614,6 +1651,11 @@ DEFENDER_URLS = {
     "mde_gov": "https://learn.microsoft.com/defender-endpoint/gov",
     "mdo_gov": "https://learn.microsoft.com/defender-office-365/mdo-gov",
     "mdi_gov": "https://learn.microsoft.com/defender-for-identity/us-govt-gcc-high",
+    # AI pages added 2026-11-27 (Session 25, ISO/IEC 42001).
+    "ai_protect": "https://learn.microsoft.com/security/security-for-ai/protect",
+    "mdca_govern": "https://learn.microsoft.com/defender-cloud-apps/governance-discovery",
+    "mdca_mde_govern": "https://learn.microsoft.com/defender-cloud-apps/mde-govern",
+    "mdca_risk_score": "https://learn.microsoft.com/defender-cloud-apps/risk-score",
 }
 
 # Defender government-cloud notes (verified against the Defender XDR US Government page and the
@@ -1692,6 +1734,7 @@ SENTINEL_URLS = {
     "feature_avail": "https://learn.microsoft.com/azure/sentinel/feature-availability",
     "gov": "https://learn.microsoft.com/unified-secops/gov-support",
     "cloud_support": "https://learn.microsoft.com/azure/security/fundamentals/feature-availability",
+    "copilot_table": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/copilotactivity",
 }
 
 # Sentinel government-cloud notes (verified 2026-07-18 against the unified-SecOps gov-support page, the
