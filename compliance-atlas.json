@@ -1,12 +1,12 @@
 {
  "meta": {
   "title": "Compliance Atlas",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "brand": {
    "title": "Compliance Atlas",
    "working_title": false,
    "tagline": "Mapping frameworks to the Microsoft security stack",
-   "atlas_version": "3.8.0"
+   "atlas_version": "3.9.0"
   },
   "project": {
    "maintainer": "Yazar",
@@ -981,6 +981,82 @@
     }
    ]
   },
+  "lenses": [
+   {
+    "id": "ai",
+    "name": "AI governance",
+    "note": "Every row where the Microsoft stack meets AI governance, from any framework: the two AI frameworks in full, the AI Systems section of the SSPA DPR, and the rows in other frameworks whose mapping names an AI capability.",
+    "rule": "All ISO/IEC 42001 and NIST AI RMF rows; every SSPA DPR Section K row; and any other row whose control intent, capability, or support text names AI, Copilot, or generative AI as a word. The build fails if a row meets that test and is neither in the lens nor excluded with a reason.",
+    "frameworks": [
+     "iso-42001",
+     "nist-ai-rmf"
+    ],
+    "domains": [
+     [
+      "sspa-dpr",
+      "K AI Systems"
+     ]
+    ],
+    "excluded": {},
+    "row_ids": [
+     "dpr-j40",
+     "dpr-k53-mdc",
+     "dpr-k57-mdc",
+     "dpr-k58",
+     "dpr-k59-mdc",
+     "dpr-k60-mdc",
+     "dpr-k62-mdc",
+     "dpr-k-boundary",
+     "iso-a-8-16-mdc",
+     "csf-pr-ds-10",
+     "csf-de-cm-03-ai",
+     "csf-de-cm-03-defender",
+     "csf-de-cm-09-mdc",
+     "gdpr-35",
+     "42001-a-2-2",
+     "42001-a-3-boundary",
+     "42001-a-4-2",
+     "42001-a-4-2-entra",
+     "42001-a-4-4-mdc",
+     "42001-a-5-boundary",
+     "42001-a-6-2-6-mdc",
+     "42001-a-6-2-6-sentinel",
+     "42001-a-6-2-8",
+     "42001-a-6-2-8-sentinel",
+     "42001-a-7-2",
+     "42001-a-7-boundary",
+     "42001-a-8-4-defender",
+     "42001-a-9-2-dlp",
+     "42001-a-9-2-cc",
+     "42001-a-9-2-irm",
+     "42001-a-9-4-defender",
+     "42001-a-10-3-defender",
+     "airmf-gv-1-1",
+     "airmf-gv-1-6",
+     "airmf-gv-1-6-entra",
+     "airmf-gv-1-6-mdc",
+     "airmf-gv-1-6-defender",
+     "airmf-gv-6-1-defender",
+     "airmf-gv-boundary",
+     "airmf-mp-boundary",
+     "airmf-ms-2-4-mdc",
+     "airmf-ms-2-4-sentinel",
+     "airmf-ms-2-4",
+     "airmf-ms-2-7-mdc",
+     "airmf-ms-2-10",
+     "airmf-ms-3-1",
+     "airmf-ms-boundary",
+     "airmf-mg-2-4-defender",
+     "airmf-mg-2-4-entra",
+     "airmf-mg-3-1",
+     "airmf-mg-3-2-mdc",
+     "airmf-mg-4-1",
+     "airmf-mg-4-1-sentinel",
+     "airmf-mg-4-3-defender",
+     "airmf-mg-boundary"
+    ]
+   }
+  ],
   "verified_range": {
    "earliest": "2026-07-16",
    "latest": "2026-11-29"

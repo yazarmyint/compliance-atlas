@@ -52,6 +52,40 @@ before 2.9.0 was ever public.
 
 ---
 
+## 3.9.0 — 2026-11-29
+
+Two reader features: CSV export with a shareable coverage filter, and an AI lens across frameworks (Session 27,
+REVIEW-2026-11 findings C-03 and E-02).
+
+**For readers.**
+
+- **Download CSV.** Framework, solution, matrix-cell, search, and lens views have a Download CSV button. The file
+  holds exactly the rows on screen, after every filter, in the order shown, with 24 columns: the row's framework,
+  control, product and solution, coverage and confidence, license band and requirement, the support and capability
+  text, dependencies, the government-cloud note, both evidence examples, sources, verification status and date,
+  and a link back to the row on the hosted atlas. The solution view adds whether each row is primary or
+  contributing. The file name records the view and its filters, for example
+  `compliance-atlas-framework-iso-27001-2022-partial-support-e5-v3.9.0.csv`. It opens correctly in Excel, and
+  works from the offline copy too.
+- **The coverage filter is in the link.** Pressing Direct Support on a framework page now writes `?cov=` to the
+  URL, so a filtered view can be shared or bookmarked, alongside the license-tier filter that was already there.
+- **AI governance lens.** A new page, reached from a card under the industry lenses on the landing page, gathers
+  the 55 rows where the stack meets AI governance: ISO/IEC 42001 and NIST AI RMF in full, SSPA DPR Section K,
+  and seven rows from CSF 2.0, ISO/IEC 27001, the SSPA DPR, and GDPR whose mapping names an AI capability. The page
+  states its inclusion rule.
+
+**For consumers of `compliance-atlas.json`.** `meta.lenses` is new: a list of lenses, each with `id`, `name`,
+`note`, `rule`, the `frameworks` and `domains` included whole, `excluded` (row id to reason, empty today), and
+`row_ids` in the order the lens page shows them. `meta.version` and `meta.brand.atlas_version` are 3.9.0. No row
+changed in any field, and no row gained a field.
+
+**Build.** `build/lenses.py` validates the lens on every build. A row outside the two AI frameworks and Section K
+whose control intent, capability, or support text names AI, Copilot, or generative AI must be in the lens or
+excluded with a reason, or the build fails; a listed row that stops matching fails too. Five new guard tests cover
+it (41 in all). The accessibility gate gains the lens page and a framework page filtered by `cov` (26 routes).
+
+**Why MINOR.** Reader-facing features and a new `meta` key; no row changed. Detail in AUDIT-FINDINGS §45.
+
 ## 3.8.0 — 2026-11-29
 
 NIST AI RMF 1.0, the thirteenth framework (Session 26, REVIEW-2026-11 finding B-03).
