@@ -39,7 +39,7 @@ import glossary
 import stack_rationales
 
 # Order controls display order in the HTML.
-MODULES = ["rows_dpr", "rows_iso", "rows_soc2", "rows_hipaa", "rows_171", "rows_80053", "rows_csf", "rows_pci", "rows_glba", "rows_ferpa", "rows_gdpr", "rows_iso42001"]
+MODULES = ["rows_dpr", "rows_iso", "rows_soc2", "rows_hipaa", "rows_171", "rows_80053", "rows_csf", "rows_pci", "rows_glba", "rows_ferpa", "rows_gdpr", "rows_iso42001", "rows_nist_ai_rmf"]
 
 # Hosts that count as *Microsoft capability documentation* for the source-composition rule.
 # Anything else in a row's sources counts as the official framework authority — which is why
@@ -149,11 +149,12 @@ INDUSTRIES = {
                 "Sentinel is the Req 10 engine: central log collection (10.3.3), the automated daily review 10.4.1.1 mandates, and 12-month retention with a 3-month hot window (10.5.1), priced by ingest volume. "
                 "Defender for Cloud covers cloud-hosted CDE components: agentless scanning against the 11.3.1 cadence, per-server anti-malware for Req 5, and Req 2 hardening monitoring (ASV external scans and non-cloud segments stay external)."},
     "saas": {"name": "SaaS & technology",
-        "frameworks": ["soc-2", "iso-27001-2022", "gdpr", "nist-csf-2", "hipaa-security", "pci-dss-4", "iso-42001"],
+        "frameworks": ["soc-2", "iso-27001-2022", "gdpr", "nist-csf-2", "hipaa-security", "pci-dss-4", "iso-42001", "nist-ai-rmf"],
         "note": "For software and technology providers running on cloud infrastructure, typically examined under SOC 2 and ISO 27001, with HIPAA or PCI applying when they touch health or payment data. Because production lives in the cloud, Defender for Cloud is the anchor, including free multicloud coverage for AWS and GCP.",
         "note_detail": "HIPAA applies when handling PHI as a business associate; PCI when in the payment path. "
                 "For SaaS providers the product runs on cloud infrastructure, so Defender for Cloud is the production-posture anchor: CC7.1 configuration/vulnerability detection rated Direct, the SOC 2 dashboard standard for cloud resources, and ISO A.5.23/A.8.9 cloud-service posture, with AWS/GCP multicloud coverage included via the free connectors. "
-                "ISO/IEC 42001, added in 3.7.0, applies once AI is part of the product or the way it is built, and is starting to appear in customer questionnaires. Its rows put Defender for Cloud on the AI workloads and Purview on how people use AI; policy, roles, and impact assessment stay unmapped."},
+                "ISO/IEC 42001, added in 3.7.0, applies once AI is part of the product or the way it is built, and is starting to appear in customer questionnaires. Its rows put Defender for Cloud on the AI workloads and Purview on how people use AI; policy, roles, and impact assessment stay unmapped. "
+                "The NIST AI RMF, added in 3.8.0, is the US counterpart customers cite as their AI risk baseline; its rows reuse the same AI capabilities, keyed to the RMF's GOVERN, MEASURE, and MANAGE subcategories."},
     "legal": {"name": "Legal & professional services",
         "frameworks": ["soc-2", "iso-27001-2022", "gdpr", "hipaa-security"],
         "note": "For law firms, accountancies, and consultancies, where client assurance drives SOC 2 and ISO 27001, client personal data pulls in GDPR, and health-sector engagements bring HIPAA obligations. The stack concentrates on matter confidentiality, need-to-know access, and a persistently targeted endpoint and mailbox estate.",
@@ -168,11 +169,12 @@ INDUSTRIES = {
         "note_detail": "Manufacturers straddle two regimes: CSF 2.0 and ISO 27001 as general security baselines, and NIST 800-171/CMMC for the defense-industrial-base suppliers among them, with GDPR reaching any EU operations. "
                 "The stack maps most heavily on the 800-171 endpoint, audit, and detection families, the rows detailed under the Defense industrial base lens."},
     "federal": {"name": "US federal & FedRAMP-adjacent",
-        "frameworks": ["nist-800-53", "nist-csf-2"],
+        "frameworks": ["nist-800-53", "nist-csf-2", "nist-ai-rmf"],
         "note": "For federal-civilian agencies and cloud providers pursuing FedRAMP, mapped against NIST 800-53 as a curated data-protection subset. Sentinel deepens the audit family and Defender for Cloud adds continuous monitoring, all within a government-cloud scope worth confirming when you plan.",
         "note_detail": "Federal-civilian (FISMA) agencies and SaaS providers pursuing FedRAMP; 800-53 is mapped as a curated data-protection subset. GCC High is assessed against NIST SP 800-53 at FIPS 199 High. Distinct from the DIB/CMMC lens (800-171). "
                 "Sentinel deepens the AU family (AU-6 automated review and AU-11 organization-defined retention rated Direct) and adds RA-10 threat hunting; check the Azure Government gap list (summary rules, SOC optimization, MDTI matching absent) when scoping. "
-                "Defender for Cloud brings the CA family in: CA-7 continuous monitoring rated Direct via the dashboard's NIST 800-53 standard, plus CM-8 cloud inventory and SI-7 file integrity monitoring; cloud-resource scope, so verify the Azure Government gaps (CIEM, Data & AI dashboard, several plans absent)."},
+                "Defender for Cloud brings the CA family in: CA-7 continuous monitoring rated Direct via the dashboard's NIST 800-53 standard, plus CM-8 cloud inventory and SI-7 file integrity monitoring; cloud-resource scope, so verify the Azure Government gaps (CIEM, Data & AI dashboard, several plans absent). "
+                "The NIST AI RMF, added in 3.8.0, is the AI risk framework federal agencies and their contractors are pointed to; its rows cover AI inventory, monitoring, disengaging AI apps and agents, and AI incident tracking. Check government availability on each row: Entra Agent ID is stated for GCC only."},
     "ms-supplier": {"name": "Microsoft suppliers & partners",
         "frameworks": ["sspa-dpr", "iso-27001-2022", "soc-2"],
         "note": "For vendors and partners enrolled in Microsoft's Supplier Security and Privacy Assurance program, whose contracts drive the Data Protection Requirements. This is the most Purview-centric lens: classification, DLP, retention, records, audit, and eDiscovery carry the data-handling obligations.",
@@ -249,7 +251,7 @@ BRAND = {
     # -- that one added capabilities (a social card, an error-report path). The built HTML bytes moved, so a bump is
     # required (§31); the JSON delta is precisely this version string. One commit for source + artifact + stamp, per
     # §33.3. Reasoning in AUDIT-FINDINGS §35.
-    "atlas_version": "3.7.0",
+    "atlas_version": "3.8.0",
     # No hand-maintained as_of: the landing page shows meta.verified_range, derived from the rows
     # themselves at assemble time, so the stated currency cannot drift from the data (PR-014).
 }

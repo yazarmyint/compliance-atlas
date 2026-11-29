@@ -1,6 +1,6 @@
 # reference/ — provenance and redistribution status
 
-**Last updated:** 2026-07-19 (copyright triage performed at version-control initialization; PROJECT-REVIEW findings PR-040/PR-042)
+**Last updated:** 2026-11-29 (NIST AI 100-1 added). Copyright triage performed 2026-07-19 at version-control initialization (PROJECT-REVIEW findings PR-040/PR-042).
 
 This directory holds the authoritative framework texts used to verify control references, plus the
 project's own generated snapshots. Every file here is either **US-government public domain** or
@@ -45,6 +45,7 @@ commit and redistribute.
 | `nist-800-53r5.pdf` · `.txt` | NIST SP 800-53 Rev. 5 (Release 5.2.0) security and privacy controls catalog. | https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final |
 | `nist-800-171r2.pdf` · `.txt` | NIST SP 800-171 Rev. 2 — protecting CUI in nonfederal systems; the CMMC Level 2 anchor. | https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final |
 | `nist-csf-2.pdf` · `.txt` | NIST Cybersecurity Framework 2.0 (Feb 2024). | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf |
+| `nist-ai-100-1.pdf` · `.txt` | NIST AI 100-1, Artificial Intelligence Risk Management Framework (AI RMF 1.0), January 2023. Downloaded 2026-11-29 (1,946,127 bytes); text extracted with `pdftotext -enc UTF-8 -layout`. The Generative AI Profile (NIST AI 600-1) is not stored: no row cites it. | https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf |
 | `ecfr-45-164.xml` · `.txt` | 45 CFR Part 164 (HIPAA Security and Privacy Rules), current text via the eCFR API. | https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164 |
 | `ecfr-16-314.xml` · `.txt` | 16 CFR Part 314 (FTC GLBA Safeguards Rule), current text via the eCFR API. | https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314 |
 | `ecfr-34-99.xml` · `.txt` | 34 CFR Part 99 (FERPA), current text via the eCFR API. | https://www.ecfr.gov/current/title-34/subtitle-A/part-99 |

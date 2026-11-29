@@ -20,11 +20,12 @@ a framework or a product. Reader-facing orientation lives in [`../README.md`](..
 | FERPA | 34 CFR Part 99 (current; ED rulemaking watch) | 6 |
 | EU GDPR | 2016/679 | 24 |
 | ISO/IEC 42001:2023 | 2023, first edition (Annex A) | 18 |
+| NIST AI RMF 1.0 | NIST AI 100-1 (Jan 2023; revision announced, no draft) | 23 |
 
-**403 rows across 12 frameworks and six products: Purview (162), Entra (49), Intune (41), Defender XDR (56),
-Sentinel (48), and Defender for Cloud (47), all `verified` against live sources.** By framework: ISO/IEC 27001:2022
+**426 rows across 13 frameworks and six products: Purview (173), Entra (51), Intune (41), Defender XDR (60),
+Sentinel (50), and Defender for Cloud (51), all `verified` against live sources.** By framework: ISO/IEC 27001:2022
 (57), NIST SP 800-53 R5 subset (54), NIST 800-171 R2 / CMMC L2 (46), SOC 2 (41), NIST CSF 2.0 (40), Microsoft SSPA DPR
-(33), HIPAA Security Rule (32), PCI DSS v4.0.1 (31), EU GDPR (24), GLBA Safeguards Rule (21), ISO/IEC 42001:2023 (18), FERPA (6). Claim taxonomy: Coverage = Direct Support /
+(33), HIPAA Security Rule (32), PCI DSS v4.0.1 (31), EU GDPR (24), NIST AI RMF 1.0 (23), GLBA Safeguards Rule (21), ISO/IEC 42001:2023 (18), FERPA (6). Claim taxonomy: Coverage = Direct Support /
 Partial Support / Evidence Support Only / Not Covered; Confidence = High / Medium / Low. Mapped products **support or
 evidence** controls; the artifact never claims a product satisfies or meets a requirement. Sentinel's mapping
 discipline: it **evidences and detects, it does not enforce**: Direct Support only where the control's namesake

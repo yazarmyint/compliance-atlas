@@ -52,6 +52,45 @@ before 2.9.0 was ever public.
 
 ---
 
+## 3.8.0 — 2026-11-29
+
+NIST AI RMF 1.0, the thirteenth framework (Session 26, REVIEW-2026-11 finding B-03).
+
+**For readers.**
+
+- **NIST AI RMF 1.0 (NIST AI 100-1): 23 rows.** The US framework organizations cite as their AI risk baseline,
+  mapped by Core subcategory. No row is Direct: 17 Partial, 2 Evidence, and 4 boundary rows, one per function.
+  - **Purview (7):** Data Security Posture Management's AI inventory (GOVERN 1.6) and data risk assessments for
+    AI privacy risk (MEASURE 2.10); Communication Compliance over AI responses (MEASURE 2.4); Insider Risk
+    Management's Risky AI usage policy (MEASURE 3.1); DLP for Copilot and Endpoint DLP to generative AI sites as
+    the control on third-party AI (MANAGE 3.1); Audit of AI interactions for post-deployment monitoring
+    (MANAGE 4.1); and the Compliance Manager AI templates for AI legal requirements (GOVERN 1.1).
+  - **Defender for Cloud (4):** the AI bill of materials as inventory (GOVERN 1.6), AI threat protection
+    (MEASURE 2.4), AI security recommendations and attack paths (MEASURE 2.7), and monitoring of models and AI
+    libraries (MANAGE 3.2), with AI model scanning marked as preview.
+  - **Defender XDR (4):** Defender for Cloud Apps for discovering generative AI apps (GOVERN 1.6), their risk
+    scores (GOVERN 6.1), blocking an AI app across managed devices (MANAGE 2.4), and AI-related incidents
+    (MANAGE 4.3).
+  - **Sentinel (2):** correlating AI alerts and audit records (MEASURE 2.4) and keeping AI logs as long as the
+    monitoring plan needs (MANAGE 4.1).
+  - **Entra (2):** Microsoft Entra Agent ID as the agent inventory (GOVERN 1.6) and Conditional Access for agents
+    to cut an agent off (MANAGE 2.4).
+  - **Four boundary rows:** most of GOVERN, all of MAP, the evaluation and validation part of MEASURE, and the
+    risk-treatment decisions in MANAGE.
+- The **US federal** and **SaaS & technology** lenses include the NIST AI RMF.
+- NIST has announced a revision of AI RMF 1.0, with no draft published on 2026-11-29. The framework card says so.
+
+**For consumers of `compliance-atlas.json`.** 23 rows added (426 in all), all in the new framework
+`nist-ai-rmf`, dated 2026-11-29. `frameworks` gains `nist-ai-rmf`; `industries.federal` and `industries.saas`
+gain it in `frameworks` and one sentence each in `note_detail`. `meta.maintenance` gains `TRG-AI-RMF-REVISION`
+(framework, 90 days), and `TRG-AI-LICENSING` now names two of the new rows. `meta.verified_range` ends on
+2026-11-29. No existing row changed in any field.
+
+**Sources.** `reference/` gains NIST AI 100-1 as PDF and text (public domain), the source the subcategory ids
+were checked against.
+
+**Why MINOR.** A framework added. Detail in AUDIT-FINDINGS §44.
+
 ## 3.7.0 — 2026-11-27
 
 ISO/IEC 42001:2023, the twelfth framework (Session 25, REVIEW-2026-11 finding B-02).

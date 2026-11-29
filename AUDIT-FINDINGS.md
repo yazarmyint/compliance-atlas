@@ -4367,3 +4367,104 @@ hand check on record (the 42001 page's from 2026-11-28). `axe_check.mjs`: 0 viol
 the 1/11/3/3 coverage split and the tier filter; `#/row/42001-a-4-2-entra` shows the e3 partial band, the
 Agent 365 reference, and the government note. No stack rationale was needed: the only spread (A.6.2.8) has the
 namesake product, Audit, rating highest. Merge held for owner review.
+
+## 44. NIST AI RMF 1.0 (2026-11-29) — REVIEW-2026-11 B-03; v3.8.0
+
+Session 26. A Phase 1 checkpoint first: revision status, then a row plan, approved by the owner on 2026-11-29
+with five recommendations (44.2). Every capability, licensing, and government claim on the new rows was re-read
+live on 2026-11-29.
+
+### 44.1 Revision status
+
+NIST's AI RMF page, read 2026-11-29: AI RMF 1.0 (NIST AI 100-1, January 26, 2023) is current and "is being
+revised as part of the White House AI Action Plan", with no draft, version number, or date. The AI Resource
+Center's Core page carries the same notice. The Generative AI Profile (NIST AI 600-1, July 26, 2024) is the
+released version. New since the November review: a concept note (April 7, 2026) for a Critical Infrastructure
+profile, which changes nothing here. One third-party blog claims an "AI RMF 2.0" draft in April 2026; no NIST
+page supports it, and other trackers say none exists. Subcategory ids and wording were checked against
+`reference/nist-ai-100-1.pdf`, downloaded from nvlpubs.nist.gov the same day (public domain; text extracted
+with `pdftotext -enc UTF-8 -layout`).
+
+### 44.2 Owner rulings at the checkpoint
+
+| # | Question | Ruling |
+|---|---|---|
+| 1 | What the rows cite | **Core subcategory ids only.** AI 600-1 is named in the framework notes as the companion profile; its action ids are not cited |
+| 2 | No Direct row | **Accepted** under ruling 5 of §41.2. The review forecast 3 or 4 Direct; none could be defended |
+| 3 | Source text | **Store AI 100-1** in `reference/` as PDF and text. AI 600-1 is not stored, since no row cites it |
+| 4 | Lenses | **US federal and SaaS & technology** |
+| 5 | Trigger cadence | **90 days** for `TRG-AI-RMF-REVISION`, because a revision is announced |
+
+### 44.3 Rows
+
+| Id | Ref | Product, solution | Coverage, confidence | Band |
+|---|---|---|---|---|
+| `airmf-gv-1-1` | GOVERN 1.1 | Purview, Compliance Manager | Evidence Support Only, Medium | e3 partial |
+| `airmf-gv-1-6` | GOVERN 1.6 | Purview, DSPM | Partial Support, Medium | e5 |
+| `airmf-gv-1-6-entra` | GOVERN 1.6 | Entra, Conditional Access & Authentication | Partial Support, Medium | e3 |
+| `airmf-gv-1-6-mdc` | GOVERN 1.6 | Defender for Cloud, Defender CSPM | Partial Support, Medium | consumption |
+| `airmf-gv-1-6-defender` | GOVERN 1.6 | Defender XDR, Defender for Cloud Apps | Partial Support, Medium | e5 |
+| `airmf-gv-6-1-defender` | GOVERN 6.1 | Defender XDR, Defender for Cloud Apps | Evidence Support Only, Medium | e5 |
+| `airmf-gv-boundary` | GOVERN 1.2–1.5, 1.7, 2.1–5.2, 6.2 | None (boundary row) | Not Covered, High | na |
+| `airmf-mp-boundary` | MAP 1.1–5.2 | None (boundary row) | Not Covered, High | na |
+| `airmf-ms-2-4-mdc` | MEASURE 2.4 | Defender for Cloud, Workload Protection Plans | Partial Support, Medium | consumption |
+| `airmf-ms-2-4-sentinel` | MEASURE 2.4 | Sentinel, Analytics Rules & Detections | Partial Support, Medium | consumption |
+| `airmf-ms-2-4` | MEASURE 2.4 | Purview, Communication Compliance | Partial Support, Medium | e5 |
+| `airmf-ms-2-7-mdc` | MEASURE 2.7 | Defender for Cloud, Defender CSPM | Partial Support, Medium | consumption |
+| `airmf-ms-2-10` | MEASURE 2.10 | Purview, DSPM | Partial Support, Medium | e5 |
+| `airmf-ms-3-1` | MEASURE 3.1 | Purview, Insider Risk Management | Partial Support, Medium | e5 |
+| `airmf-ms-boundary` | MEASURE 1.1–1.3, 2.1–2.3, 2.5, 2.6, 2.8, 2.9, 2.11–2.13, 3.2, 3.3, 4.1–4.3 | None (boundary row) | Not Covered, High | na |
+| `airmf-mg-2-4-defender` | MANAGE 2.4 | Defender XDR, Defender for Cloud Apps | Partial Support, Medium | e5 |
+| `airmf-mg-2-4-entra` | MANAGE 2.4 | Entra, Conditional Access & Authentication | Partial Support, Medium | addon |
+| `airmf-mg-3-1` | MANAGE 3.1 | Purview, Data Loss Prevention | Partial Support, High | e3 partial |
+| `airmf-mg-3-2-mdc` | MANAGE 3.2 | Defender for Cloud, Defender CSPM | Partial Support, Medium | consumption |
+| `airmf-mg-4-1` | MANAGE 4.1 | Purview, Audit | Partial Support, Medium | e3 |
+| `airmf-mg-4-1-sentinel` | MANAGE 4.1 | Sentinel, Log Retention & Data Lake | Partial Support, High | consumption |
+| `airmf-mg-4-3-defender` | MANAGE 4.3 | Defender XDR, Defender for Cloud Apps | Partial Support, Medium | e5 |
+| `airmf-mg-boundary` | MANAGE 1.1–1.4, 2.1–2.3, 4.2 | None (boundary row) | Not Covered, High | na |
+
+As planned: 0 Direct, 17 Partial, 2 Evidence, 4 boundary; Purview 7 plus the 4 boundary rows, Defender for Cloud
+4, Defender XDR 4, Sentinel 2, Entra 2, Intune 0. The ids were blessed into the permanent roster with
+`update_row_ids.py --write` and become binding when merged.
+
+### 44.4 Where the rows differ from the plan, and choices worth recording
+
+- **`airmf-gv-1-6-entra` bands e3, not e3 partial.** The plan carried the 42001 Entra row's band forward. This
+  row maps only the Agent ID inventory, which is available to every Entra customer, so it rests on
+  `ENTRA_LIC['free']` alone. Conditional Access for agents is mapped separately on MANAGE 2.4, which bands addon
+  on `ENTRA_LIC['agent_ca']`, as ruling 9 of §41.2 requires.
+- **`airmf-mg-3-2-mdc` names AI model scanning as preview.** The row rests on the generally available AI bill of
+  materials and AI library scanning (`MDC_LIC['cspm']`); model scanning in Azure Machine Learning is in preview as
+  part of Defender for AI Services, with no extra charge during preview, so the licensing string adds
+  `MDC_LIC['workload']` for it. Both band consumption.
+- **No Direct row.** The AI RMF has no subcategory as narrow as 42001's event-logging control (A.6.2.8, Direct on
+  Audit). Audit sits on MANAGE 4.1 as Partial, because that subcategory asks for a whole post-deployment
+  monitoring plan, of which an interaction log is the record.
+- **MAP is one boundary row for the whole function.** The inventories under GOVERN 1.6 and the posture findings
+  under MEASURE 2.7 are inputs to MAP 4 (component risk mapping), not the mapping, so MAP 4 was not given product
+  rows.
+- **MEASURE 2.10 names Priva** as a reference-only related product, for the privacy impact assessment.
+- **GOVERN 1.1** cites all four premium AI templates, confirmed under Premium regulations, AI on the Compliance
+  Manager regulations list on 2026-11-29: EU Artificial Intelligence Act, ISO/IEC 23894:2023, ISO/IEC
+  42001:2023, and NIST AI Risk Management Framework (RMF) 1.0.
+
+### 44.5 Constants, URLs, and triggers
+
+- No new licensing constant. Every row rests on a constant already banded and owned.
+- New URLs: `DEFENDER_URLS['ai_discover']` (Security for AI, discover AI apps and data) and
+  `MDC_URLS['ai_model']` (Discover AI models, preview).
+- `TRG-AI-RMF-REVISION` (framework, 90 days, next 2027-02-27): read the NIST page for a draft or a final
+  revision, diff any new Core against `reference/nist-ai-100-1.txt`, and check AI 600-1 and the Critical
+  Infrastructure profile.
+- `TRG-AI-LICENSING` now also names `airmf-mg-3-1` (on `LIC['dlp_copilot']`) and `airmf-mg-2-4-entra` (on
+  `ENTRA_LIC['agent_ca']`). Re-read on 2026-11-29: the service description's DLP for Microsoft Copilot section
+  and the Conditional Access for agents licensing list both still match the constants.
+
+### 44.6 Gate
+
+`python -m unittest discover -s tests`: 36 pass. `assemble.py --check --strict-maintenance`: exit 0. JSON diff
+against 3.7.0: 23 rows added; no existing row changed in any field; `frameworks` gains `nist-ai-rmf`;
+`industries.federal` and `industries.saas` changed; `meta` changes are the version (also in `brand`),
+`maintenance`, `verified_range` (now ending 2026-11-29), and `description_meta`. Spelling lint and em-dash
+guards clean. URL sweep: 171 OK, 5 WAF, each with a hand check on record; the four new URLs resolve. `axe_check.mjs`: 0 violation nodes across 24 routes × 2 themes. No stack
+rationale was needed: no subcategory's rows span two coverage tiers. Merge held for owner review.
