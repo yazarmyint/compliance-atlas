@@ -4284,10 +4284,11 @@ was re-read live on 2026-11-27. Control intent is paraphrased; nothing from the 
 ### 43.1 Edition
 
 Microsoft's ISO 42001 offering page (it links iso.org/standard/81230 for purchase) and the Compliance Manager
-regulations list, under Premium AI templates, both name ISO/IEC 42001:2023. iso.org itself was **not** read:
-the browser pane showed a Cloudflare "verify you are human" check, which Claude does not complete. The owner's
-hand check is pending; until it is recorded in `tools/check_urls.py` WAF_HOSTS, the weekly URL sweep reports
-the page as never checked. `TRG-ISO42001-VERSION` (365 days) repeats the check yearly.
+regulations list, under Premium AI templates, both name ISO/IEC 42001:2023. iso.org itself could not be read
+from the session: the browser pane loops on a Cloudflare "verify you are human" check, which Claude does not
+complete. On 2026-11-28 the owner read iso.org/standard/81230.html in Firefox: **Published, Edition 1 (2023), no
+amendment listed**, and no last-reviewed line. That is recorded as the page's hand check in `tools/check_urls.py`
+WAF_HOSTS and as the first execution of `TRG-ISO42001-VERSION` (365 days, next 2027-11-28).
 
 ### 43.2 Rows
 
@@ -4361,8 +4362,8 @@ Tests cover both shapes.
 `python -m unittest discover -s tests`: 36 pass. `assemble.py --check --strict-maintenance`: exit 0. JSON diff
 against 3.6.0: 18 rows added; no existing row changed in any field; `frameworks` gains `iso-42001`;
 `industries.saas` changed; `meta` changes are the version (also in `brand`), `maintenance`, and
-`description_meta`. Spelling lint and em-dash guards clean. URL sweep: 167 OK, 5 WAF (the 42001 page needs its
-hand check). `axe_check.mjs`: 0 violation nodes across 22 routes × 2 themes. On screen: the framework page shows
+`description_meta`. Spelling lint and em-dash guards clean. URL sweep: 167 OK, 5 WAF, each with a
+hand check on record (the 42001 page's from 2026-11-28). `axe_check.mjs`: 0 violation nodes across 22 routes × 2 themes. On screen: the framework page shows
 the 1/11/3/3 coverage split and the tier filter; `#/row/42001-a-4-2-entra` shows the e3 partial band, the
 Agent 365 reference, and the government note. No stack rationale was needed: the only spread (A.6.2.8) has the
 namesake product, Audit, rating highest. Merge held for owner review.

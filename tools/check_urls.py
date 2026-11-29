@@ -62,6 +62,8 @@ WAF_HOSTS = {
     "www.iso.org":        {"statuses": (403,), "pages": {
         "https://www.iso.org/standard/27001": {"checked": "2026-11-26",
             "saw": "ISO/IEC 27001:2022, Edition 3, one amendment (Amd 1:2024)"},
+        "https://www.iso.org/standard/81230.html": {"checked": "2026-11-28",
+            "saw": "ISO/IEC 42001:2023, Published, Edition 1 (2023), no amendment listed"},
     }},
 }
 HAND_CHECK_MAX_DAYS = 90

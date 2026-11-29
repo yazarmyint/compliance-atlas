@@ -408,12 +408,14 @@ MAINTENANCE = [
              "was last confirmed at authoring in July 2026; this trigger has never been executed."},
     {"id": "TRG-ISO42001-VERSION", "type": "framework", "framework": "iso-42001", "cadence_days": 365,
      "title": "ISO/IEC 42001 edition and amendments",
-     "next_review": "2027-11-27", "last_executed": "2026-11-27",
+     "next_review": "2027-11-28", "last_executed": "2026-11-28",
      "affects": [], "rows": [],
      "note": "Confirm on iso.org that ISO/IEC 42001:2023 is still the current edition and that no amendment or "
              "revision has been published. iso.org refuses scripted clients, so read it in a browser. At authoring "
              "(2026-11-27) the edition was taken from Microsoft's ISO 42001 offering page and the Compliance Manager "
-             "regulations list, both naming the 2023 edition; the iso.org page itself was not read."},
+             "regulations list, both naming the 2023 edition. 2026-11-28: the owner read iso.org/standard/81230.html in a "
+             "browser: Published, Edition 1 (2023), no amendment listed. The browser pane loops on the site's bot "
+             "check, so this check needs an ordinary browser."},
     {"id": "TRG-SOC2-TSC-VERSION", "type": "framework", "framework": "soc-2", "cadence_days": 365,
      "title": "SOC 2 Trust Services Criteria revision",
      "next_review": "2027-02-12", "last_executed": None,
