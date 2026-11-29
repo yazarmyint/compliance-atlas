@@ -465,6 +465,9 @@ const ROWS = DATA.rows, FW = DATA.frameworks, SOL = DATA.solutions, IND = DATA.i
 const PRODUCTS = DATA.products, RELPROD = DATA.related_products || {};
 const FW_ORDER = Object.keys(FW), PROD_ORDER = Object.keys(PRODUCTS);
 const ROW_BY_ID = Object.fromEntries(ROWS.map(r => [r.id, r]));  /* PR-004: #/row/<id> lookup */
+/* E-02 cross-framework lenses, resolved at build time by build/lenses.py into meta.lenses. */
+const LENS = Object.fromEntries((META.lenses || []).map(l => [l.id, l]));
+const lensRows = l => l.row_ids.map(id => ROW_BY_ID[id]).filter(Boolean);
 const COV_CLASS = {"Direct Support":"b-direct","Partial Support":"b-partial","Evidence Support Only":"b-evidence","Not Covered":"b-nocover"};
 const COV_VAR = {"Direct Support":"--direct","Partial Support":"--partial","Evidence Support Only":"--evidence","Not Covered":"--nocover"};
 const COV_ORDER = ["Direct Support","Partial Support","Evidence Support Only","Not Covered"];
@@ -728,7 +731,15 @@ function vHome(){
       `${esc(a.sector)} (needs ${esc(a.framework)})`).join(", ")}. Each would need a framework the atlas
     does not map, so none can be added by relabelling what is already here.
     <a href="#/about">Why, in full</a>.</p>
-  </section>`;
+  </section>
+  ${(META.lenses||[]).length ? `<section class="block"><div class="overline">Cross-framework lens</div><h2>Read across frameworks</h2>
+  <div class="grid cards">${META.lenses.map(l => {
+    const rows = lensRows(l), fws = FW_ORDER.filter(f => rows.some(r => r.framework === f));
+    return `<div class="card">
+      <h3><a class="cardlink" href="#/lens/${esc(l.id)}">${esc(l.name)}</a></h3><div class="desc">${esc(l.note)}</div>
+      <div class="meta"><span class="count-pill">${rows.length} mappings</span>${fws.map(f=>`<span class="chip">${esc(FW[f].name)}</span>`).join("")}</div>
+      ${minibar(rows)}</div>`; }).join("")}
+  </div></section>` : ""}`;
 }
 function vIndustry(id){
   const i = IND[id]; if(!i) return vMissing("industry", id);
@@ -746,6 +757,30 @@ function vIndustry(id){
       ${minibar(rows)}</div>`; }).join("")}
   </div></section>`;
 }
+/* E-02. A cross-framework lens: rows picked from several frameworks under one question, grouped by
+   framework in display order. The membership rule is shown in words, because a reader should be able
+   to tell why a row is here and why a neighbouring one is not. */
+function vLens(id){
+  const l = LENS[id]; if(!l) return vMissing("lens", id);
+  const rows = lensRows(l);
+  const fws = FW_ORDER.filter(f => rows.some(r => r.framework === f));
+  return `<div class="pagehead">
+    <div class="crumb"><a href="#/">Industries</a> / Cross-framework lens / ${esc(l.name)}</div>
+    <h1>${esc(l.name)}</h1><div class="full">${esc(l.note)}</div>
+    <div class="metaline"><span class="chip">${plural(rows.length, "mapping")}</span><span class="chip">${plural(fws.length, "framework")}</span></div>
+    <p class="small muted" style="max-width:88ch"><b>What is included:</b> ${esc(l.rule)}</p>
+    ${minibar(rows)}
+  </div>
+  <div class="toolrow">
+    ${exportable(rows, `lens-${l.id}`)}
+    <button type="button" class="fbtn" onclick="document.querySelectorAll('details.row').forEach(d=>d.open=true)">Expand all</button>
+    <button type="button" class="fbtn" onclick="document.querySelectorAll('details.row').forEach(d=>d.open=false)">Collapse all</button>
+  </div>
+  ${taxonomyLegend(true)}
+  ${fws.map(f => { const rs = rows.filter(r => r.framework === f);
+    return `<section class="block"><h2><a href="#/framework/${esc(f)}">${esc(FW[f].name)}</a> <span class="count-pill">${rs.length}</span></h2>
+      ${rs.map(r => rowCard(r, {showFw:false})).join("")}</section>`; }).join("")}`;
+}
 function vFrameworks(){
   return `<div class="pagehead"><div class="overline">Framework view</div><h1>Frameworks</h1>
     <div class="full">Every mapped control, grouped by framework. Each row is verified against a live official source; per-row dates govern currency.</div></div>
@@ -757,8 +792,16 @@ function vFrameworks(){
       <div class="meta"><span class="count-pill">${rows.length} controls</span>${cmChip(f)}</div>
       ${minibar(rows)}</div>`; }).join("")}</div>`;
 }
-let fwFilter = null;
-function setFwFilter(c){ fwFilter = c; render({focus:"filter", filter:c}); }
+/* REVIEW-2026-11 C-03: the coverage filter lives in the URL as ?cov=, so "Direct Support only" is a
+   link a reader can share. Honoured on the framework view only; every other route ignores it (URL
+   scheme rule 2). A value is honoured only if it is a COV_ORDER tier that this framework actually has
+   rows at: anything else, a valid tier with no rows here included, falls back to unfiltered (rule 3)
+   rather than rendering an empty view with no button pressed. */
+function covOf(fid){
+  const c = qget("cov");
+  return COV_ORDER.includes(c) && byFw(fid).some(r => r.coverage === c) ? c : null;
+}
+function setFwFilter(c){ setQuery({cov: c || null}); render({focus:"filter", filter:c||""}); }
 
 /* ---------------- PR-015 license-tier lens ----------------
    The tier filter and the consumption toggle are ORTHOGONAL, because that is what the
@@ -795,10 +838,82 @@ function tierBtnFace(name, seat, composed){
 function setTier(t){ setQuery({tier: t || null}); render({focus:"tier", filter:t||""}); }
 function setMeter(exclude){ setQuery({meter: exclude ? "exclude" : null}); render({focus:"meter", filter:exclude?"exclude":"include"}); }
 
+/* ---------------- REVIEW-2026-11 C-03: Download CSV ----------------
+   Every row-listing view (framework, solution, matrix cell, search, lens) registers the rows it
+   shows through exportable(), which also returns the button. The row SET comes from the view, after
+   every filter it applies, so the file holds exactly the rows on screen and the count on the button
+   is that number. The row ORDER is read off the rendered page at click time, so the file runs in
+   the order the reader sees (the framework view regroups rows by domain and control).
+   Zero dependencies: a Blob and an <a download>, which work from a file:// copy as well as hosted.
+   The file is RFC 4180 CSV with CRLF line ends and a UTF-8 byte-order mark, which is what makes
+   Excel read the section signs and en dashes in control refs correctly. A cell that starts with
+   = + - @ or a tab or carriage return gets a leading apostrophe, so a spreadsheet shows it as text
+   instead of evaluating it as a formula (the OWASP CSV-injection guidance). */
+let VIEW_EXPORT = null;
+const CSV_COLS = [
+  ["id", r => r.id],
+  ["framework", r => FW[r.framework].name],
+  ["framework_version", r => r.framework_version],
+  ["control_domain", r => r.control_domain],
+  ["control_ref", r => r.control_ref],
+  ["control_intent", r => r.control_intent],
+  ["product", r => prodFull(r.product)],
+  ["solution", r => rowSolution(r)],
+  ["also_involves", r => (r.also_involves||[]).join("; ")],
+  ["coverage", r => r.coverage],
+  ["confidence", r => r.confidence],
+  ["license_band", r => BAND_LABEL[r.license_band] || r.license_band],
+  ["license_band_partial", r => r.license_band_partial ? "yes" : "no"],
+  ["license_requirement", r => r.license_requirement],
+  ["how_it_supports", r => r.how_it_supports],
+  ["capability_detail", r => r.capability_detail],
+  ["external_dependencies", r => r.external_dependencies],
+  ["cloud_availability_note", r => r.cloud_availability_note],
+  ["config_evidence_example", r => r.config_evidence_example],
+  ["operational_evidence_example", r => r.operational_evidence_example],
+  ["sources", r => (r.sources||[]).join(" | ")],
+  ["status", r => r.status],
+  ["last_verified", r => r.last_verified],
+  ["row_url", r => rowLinkURL(r.id)],
+];
+function csvCell(v){
+  let s = String(v ?? "");
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+const fileSlug = s => String(s||"").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "view";
+/* extra: optional [header, fn] columns a view appends (the solution view's primary/contributing). */
+function exportable(rows, slug, extra){
+  VIEW_EXPORT = {rows, slug, extra: extra || []};
+  const n = rows.length;
+  return n ? `<button type="button" class="fbtn csvbtn" onclick="downloadCSV()">Download CSV (${plural(n, "row")})</button>` : "";
+}
+function buildCSV(exp){
+  const pos = {};
+  document.querySelectorAll("#app details.row").forEach((d, i) => { if(!(d.id in pos)) pos[d.id] = i; });
+  const rows = exp.rows.map((r, i) => [r, i])
+    .sort((a, b) => ((pos[a[0].id] ?? 1e9) - (pos[b[0].id] ?? 1e9)) || (a[1] - b[1]))
+    .map(x => x[0]);
+  const cols = CSV_COLS.concat(exp.extra);
+  const lines = [cols.map(c => csvCell(c[0])).join(",")]
+    .concat(rows.map(r => cols.map(c => csvCell(c[1](r))).join(",")));
+  return "﻿" + lines.join("\r\n") + "\r\n";
+}
+function downloadCSV(){
+  const exp = VIEW_EXPORT; if(!exp) return;
+  const name = `compliance-atlas-${exp.slug}-v${META.version}.csv`;
+  const url = URL.createObjectURL(new Blob([buildCSV(exp)], {type: "text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.hidden = true;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  srStatus.textContent = `Downloaded ${name}, ${plural(exp.rows.length, "row")}.`;
+}
+
 function vFramework(id){
   const f = FW[id]; if(!f) return vMissing("framework", id);
   let rows = byFw(id);
-  const tier = tierOf(), exclude = meterExcluded();
+  const tier = tierOf(), exclude = meterExcluded(), fwFilter = covOf(id);
   const filters = COV_ORDER.filter(c => rows.some(r=>r.coverage===c));
   if(fwFilter) rows = rows.filter(r=>r.coverage===fwFilter);
   /* Counts are computed off the coverage-filtered set and include the no-seat-tier rows
@@ -834,6 +949,8 @@ function vFramework(id){
     <button type="button" class="fbtn ${!fwFilter?"on":""}" data-cov="" aria-pressed="${!fwFilter}" onclick="setFwFilter(null)">All (${byFw(id).length})</button>
     ${filters.map(c=>`<button type="button" class="fbtn ${fwFilter===c?"on":""}" data-cov="${esc(c)}" aria-pressed="${fwFilter===c}" onclick="setFwFilter('${esc(c)}')">${esc(c)} (${byFw(id).filter(r=>r.coverage===c).length})</button>`).join("")}
     <span class="spacer"></span>
+    ${/* The file name records every filter in force, so a saved CSV still says what it holds. */""}
+    ${exportable(rows, ["framework", id, fwFilter && fileSlug(fwFilter), tier, exclude && "seat-tier-only"].filter(Boolean).join("-"))}
     <button type="button" class="fbtn" onclick="document.querySelectorAll('details.row').forEach(d=>d.open=true)">Expand all</button>
     <button type="button" class="fbtn" onclick="document.querySelectorAll('details.row').forEach(d=>d.open=false)">Collapse all</button>
   </div>
@@ -906,6 +1023,8 @@ function vSolution(pid, key){
     ${detailToggle(s.scope_detail, "Full scope")}
   </div>
   <div class="toolrow">
+    ${exportable(prim.concat(also), `${pid}-${fileSlug(key)}`,
+      [["solution_role", r => prim.includes(r) ? "primary" : "contributing"]])}
     <button type="button" class="fbtn" onclick="document.querySelectorAll('details.row').forEach(d=>d.open=true)">Expand all</button>
     <button type="button" class="fbtn" onclick="document.querySelectorAll('details.row').forEach(d=>d.open=false)">Collapse all</button>
   </div>
@@ -987,7 +1106,8 @@ function vCell(pid, fid, skey){
   return `<div class="pagehead"><div class="crumb"><a href="#/matrix">Density Matrix</a> / cell</div>
     <h1>${esc(f.name)} × ${esc(skey)} <span class="chip prod">${esc(prodName(pid))}</span></h1>
     <div class="metaline"><span class="count-pill">${rows.length} row(s)</span></div></div>
-  <div style="height:14px"></div>${rows.map(r=>rowCard(r)).join("")}`;
+  <div class="toolrow">${exportable(rows, `cell-${pid}-${fid}-${fileSlug(skey)}`)}</div>
+  ${rows.map(r=>rowCard(r)).join("")}`;
 }
 function vSearch(q){
   q = decodeURIComponent(q||"").trim();
@@ -1018,7 +1138,7 @@ function vSearch(q){
   return `<div class="pagehead"><div class="overline">Global search</div><h1>“${esc(q)}”</h1>
     <div class="metaline"><span class="count-pill">${hits.length} matching row(s)</span>${terms.some(short)
       ? `<span class="small muted">Terms of three characters or fewer match whole words only.</span>` : ""}</div></div>
-  <div style="height:14px"></div>
+  ${hits.length ? `<div class="toolrow">${exportable(hits, `search-${fileSlug(q)}`)}</div>` : `<div style="height:14px"></div>`}
   ${hits.length ? hits.map(r=>`<div class="result-item">${rowCard(r,{showFw:true})}</div>`).join("")
     : `<div class="callout gray">No rows match. Try a control ref (e.g. <span class="mono">3.13.16</span>, <span class="mono">A.8.12</span>, <span class="mono">CC6.7</span>), a product (<span class="mono">purview</span>), or a keyword (<span class="mono">retention</span>, <span class="mono">CUI</span>).</div>`}`;
 }
@@ -1254,9 +1374,11 @@ function render(opts){
      row-listing views are counted off the rendered DOM below, so the number announced is the
      number actually on screen (the coverage filter included). */
   let tab = "home", html, view = "", note = "", countRows = false;
+  VIEW_EXPORT = null;   /* C-03: a listing view re-registers its rows; any other view leaves none */
   if(!p1){ html = vHome(); note = plural(ROWS.length, "mapping"); }
   else if(p1==="industry") { html = vIndustry(p2); tab="home"; view = IND[p2]?.name || "Not found";
     note = plural((IND[p2]?.frameworks||[]).length, "framework"); }
+  else if(p1==="lens"){ html = vLens(p2); tab="home"; view = LENS[p2]?.name || "Not found"; countRows = true; }
   else if(p1==="frameworks"){ html = vFrameworks(); tab="frameworks"; view = "Frameworks"; note = plural(FW_ORDER.length, "framework"); }
   else if(p1==="framework"){ html = vFramework(p2); tab="frameworks"; view = FW[p2]?.name || "Not found"; countRows = true; }
   else if(p1==="products"){ html = vProducts(); tab="products"; view = PROD_ORDER.length===1 ? prodFull(PROD_ORDER[0]) : "Products";
@@ -1290,7 +1412,6 @@ function render(opts){
     a.classList.toggle("on", on);
     if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
-  if(!["framework"].includes(p1)) fwFilter = null;
   window.scrollTo(0,0);
   /* Per-route title: bookmarks, browser history and pasted links now identify the view (PR-003). */
   document.title = view ? `${view} · ${META.brand.title}` : META.brand.title;
@@ -1304,6 +1425,7 @@ function render(opts){
   const h1 = app.querySelector("h1");
   if(h1) h1.setAttribute("tabindex", "-1");
   if(countRows) note = plural(app.querySelectorAll("details.row").length, "mapping");
+  const fwFilter = p1 === "framework" && FW[p2] ? covOf(p2) : null;
   if(fwFilter) note += `, filtered to ${fwFilter}`;
   /* The status region has to state the tier lens too, or a screen-reader user who presses "E5"
      hears only a row count change with no reason given for it. The split is announced in words,

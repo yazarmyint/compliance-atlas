@@ -37,6 +37,7 @@ from dependency_migration import migrate_row
 import license_bands
 import glossary
 import stack_rationales
+import lenses
 
 # Order controls display order in the HTML.
 MODULES = ["rows_dpr", "rows_iso", "rows_soc2", "rows_hipaa", "rows_171", "rows_80053", "rows_csf", "rows_pci", "rows_glba", "rows_ferpa", "rows_gdpr", "rows_iso42001", "rows_nist_ai_rmf"]
@@ -251,7 +252,7 @@ BRAND = {
     # -- that one added capabilities (a social card, an error-report path). The built HTML bytes moved, so a bump is
     # required (§31); the JSON delta is precisely this version string. One commit for source + artifact + stamp, per
     # §33.3. Reasoning in AUDIT-FINDINGS §35.
-    "atlas_version": "3.8.0",
+    "atlas_version": "3.9.0",
     # No hand-maintained as_of: the landing page shows meta.verified_range, derived from the rows
     # themselves at assemble time, so the stated currency cannot drift from the data (PR-014).
 }
@@ -782,8 +783,15 @@ def main():
     description = DESCRIPTION.format(tagline=BRAND["tagline"], rows=len(rows),
                                      frameworks=len(frameworks), products=len(PRODUCTS))
 
-    meta = dict(META, verified_range=verified_range, reverification_schedule=reverification_schedule,
-                description_meta=description)
+    # ---- cross-framework lenses (E-02): validated and resolved against the rows ----
+    # Every named framework, domain and row must exist, and every row outside the whole-framework
+    # part whose mapping text matches a lens term must be placed (in the lens or excluded with a
+    # reason). Resolution is deterministic, so a content-free rebuild leaves the JSON unchanged.
+    lens_list = lenses.resolve_lenses(rows, list(frameworks))
+    print("  Lenses: " + ", ".join(f"{l['id']} {len(l['row_ids'])} rows" for l in lens_list))
+
+    meta = dict(META, lenses=lens_list, verified_range=verified_range,
+                reverification_schedule=reverification_schedule, description_meta=description)
     out = {"meta": meta, "products": PRODUCTS, "related_products": RELATED_PRODUCTS,
            "solutions": SOLUTIONS, "frameworks": frameworks, "industries": INDUSTRIES, "rows": rows}
     check_no_em_dash(out)

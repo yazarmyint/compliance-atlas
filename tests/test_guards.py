@@ -270,5 +270,33 @@ class ProseGuards(GuardTest):
         self.assertFailsWith("banned-spelling violation", script="build/build_html.py")
 
 
+class Lenses(GuardTest):
+    """E-02 cross-framework lenses (build/lenses.py). Membership is declared, then checked."""
+
+    def test_lens_names_a_row_that_does_not_exist(self):
+        self.copy.append("build/lenses.py", 'LENSES[0]["rows"].append("no-such-row")')
+        self.assertFailsWith("names row 'no-such-row', which does not exist", "--check")
+
+    def test_new_ai_row_must_be_placed(self):
+        # A row outside the AI frameworks gains an AI clause: the build fails until the lens decides.
+        self.copy.append("build/rows_ferpa.py",
+                         'ROWS[0]["how_it_supports"] += " It also covers Copilot prompts."')
+        self.assertFailsWith("match the lens term but are neither in the lens nor excluded", "--check")
+
+    def test_listed_row_that_no_longer_matches_fails(self):
+        self.copy.append("build/lenses.py", 'LENSES[0]["rows"].append("ferpa-99-10")')
+        self.assertFailsWith("no longer match the lens term", "--check")
+
+    def test_exclusion_needs_a_reason(self):
+        self.copy.append("build/rows_ferpa.py",
+                         'ROWS[0]["how_it_supports"] += " It also covers Copilot prompts."')
+        self.copy.append("build/lenses.py", 'LENSES[0]["excluded"]["ferpa-99-10"] = " "')
+        self.assertFailsWith("excludes 'ferpa-99-10' without a reason", "--check")
+
+    def test_row_inside_a_whole_framework_cannot_be_listed(self):
+        self.copy.append("build/lenses.py", 'LENSES[0]["rows"].append("airmf-mg-3-1")')
+        self.assertFailsWith("is already included whole", "--check")
+
+
 if __name__ == "__main__":
     unittest.main()

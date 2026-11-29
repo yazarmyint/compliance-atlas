@@ -177,6 +177,29 @@ The `<abbr>` first-use pass is **static prose only** (About page): the three fra
 made" and four capability acronyms in the glossary-pointer sentence. Row and list prose are never marked up — "first
 use" is unstable under client-side filtering, and per-instance markup makes a screen reader re-announce the expansion.
 
+## Cross-framework lenses (E-02)
+
+A lens in `build/lenses.py` gathers rows from several frameworks under one question. The AI governance lens is the
+only one. It is declared as whole frameworks (`frameworks`), whole domains (`domains`), and single rows from other
+frameworks (`rows`), and `assemble.py` resolves it into `meta.lenses[].row_ids`, which `#/lens/<id>` renders. There is
+no row-level lens field.
+
+The lens carries a `term` pattern (AI, Copilot, generative) matched against the three fields that state a mapping's
+claim: `control_intent`, `capability_detail`, and `how_it_supports`. **When you author a row** outside the whole
+frameworks and domains whose claim text matches, the build fails until you place it: add its id to `rows`, or to
+`excluded` with a one-line reason. A listed row that stops matching fails too. Licensing and evidence fields are not
+matched, because Defender for Cloud licensing strings name the AI threat-protection plan on rows unrelated to AI.
+
+## Download CSV (C-03)
+
+Framework, solution, matrix-cell, search, and lens views carry a **Download CSV** button. A view registers its rows
+through `exportable(rows, slug, extra)` in the template, after every filter it applies, so the file holds exactly the
+rows on screen, in screen order. The columns are fixed in `CSV_COLS`; the solution view appends `solution_role`
+(primary or contributing). The file is RFC 4180 with CRLF line ends and a UTF-8 byte-order mark; a cell starting with
+`=`, `+`, `-`, `@`, a tab, or a carriage return is prefixed with an apostrophe so a spreadsheet does not evaluate it.
+**When you add a row field** readers would want in a statement of work, add it to `CSV_COLS`. **When you add a
+row-listing view**, register its rows with `exportable()`.
+
 ## Stack rationales (PR-013)
 
 A "stacked control" is ≥2 rows sharing `(framework, control_ref)`, rendered as product-tagged cards
@@ -225,7 +248,7 @@ and every link minted before it is still valid.
 |---|---|---|---|
 | `tier` | `e3` \| `e5` \| `addon` | PR-015 | **implemented** |
 | `meter` | `exclude` (absent = include) | PR-015 | **implemented** |
-| `cov` | a `COV_ORDER` value, URL-encoded | coverage filter | **reserved, not implemented** — the filter is still module state |
+| `cov` | a `COV_ORDER` value, URL-encoded | coverage filter (REVIEW C-03, 3.9.0) | **implemented** on the framework view; a value is honoured only if the framework has rows at that tier, otherwise the view is unfiltered (rule 3) |
 | `term` | a glossary term, URL-encoded | PR-011 | **reserved, not implemented** — the glossary is one anchored page (`#/glossary`); `#/glossary?term=<slug>` would scroll to a single term without breaking any link, but a single page does not yet earn per-term deep links |
 | `q` | search terms | search | **not migrating**; search stays on the path as `#/search/<q>` |
 

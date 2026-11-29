@@ -24,6 +24,7 @@ all. A **partial** badge marks rows where the band is the floor rather than the 
 | **Frameworks** | ISO/IEC 27001:2022 (57) · NIST SP 800-53 R5 subset (54) · NIST 800-171 R2 / CMMC L2 (46) · SOC 2 (41) · NIST CSF 2.0 (40) · Microsoft SSPA DPR (33) · HIPAA Security Rule (32) · PCI DSS v4.0.1 (31) · EU GDPR (24) · NIST AI RMF 1.0 (23) · GLBA Safeguards Rule (21) · ISO/IEC 42001:2023 (18) · FERPA (6) |
 | **Products** | Purview (173) · Defender XDR (60) · Entra (51) · Defender for Cloud (51) · Sentinel (50) · Intune (41) |
 | **Industry lenses** | 12 |
+| **Cross-framework lens** | AI governance (55 rows from six frameworks) |
 
 Each framework is pinned to a specific published version, and each product's licensing strings come
 from that product's own authoritative source. The pinned versions and the per-product mapping
@@ -32,7 +33,8 @@ discipline are in [`docs/AUTHORING.md`](docs/AUTHORING.md).
 ## Use it
 
 **→ [yazarmyint.github.io/compliance-atlas](https://yazarmyint.github.io/compliance-atlas/)** —
-nothing to install, and every view has its own link you can share.
+nothing to install, and every view has its own link you can share, filters included. Framework, solution,
+matrix-cell, search, and lens views download as CSV: the rows on screen, with a link back to each row.
 
 Or take it offline. The atlas is **one self-contained HTML file** with no external dependencies of
 any kind: download `compliance-atlas.html` from the

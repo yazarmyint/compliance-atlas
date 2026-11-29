@@ -58,6 +58,8 @@ const ALL_ROUTES = [
   "#/row/42001-a-4-2-entra",                         // 3.7.0: an e3-partial Entra row with an Agent 365 reference
   "#/framework/nist-ai-rmf",                         // 3.8.0: the NIST AI RMF framework, four boundary rows included
   "#/row/airmf-mg-2-4-entra",                        // 3.8.0: an addon-band Entra row with an Agent 365 reference
+  "#/lens/ai",                                       // 3.9.0 E-02: the AI lens, 55 rows from six frameworks, CSV button
+  "#/framework/iso-42001?cov=Partial%20Support",     // 3.9.0 C-03: the coverage filter read from the URL
   "#/row/no-such-row",                               // PR-004 row deep link, invalid id (not-found state)
 ];
 

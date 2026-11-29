@@ -4468,3 +4468,54 @@ against 3.7.0: 23 rows added; no existing row changed in any field; `frameworks`
 `maintenance`, `verified_range` (now ending 2026-11-29), and `description_meta`. Spelling lint and em-dash
 guards clean. URL sweep: 171 OK, 5 WAF, each with a hand check on record; the four new URLs resolve. `axe_check.mjs`: 0 violation nodes across 24 routes × 2 themes. No stack
 rationale was needed: no subcategory's rows span two coverage tiers. Merge held for owner review.
+
+## 45. Reader features: CSV export, the cov key, and the AI lens (2026-11-29) — REVIEW-2026-11 C-03, E-02; v3.9.0
+
+The plan was approved by the owner on 2026-11-29. The review numbered this session 3.8.0; session 26 took that
+number, so this is 3.9.0, and the sessions after it move up one (SEC 17a-4 3.10.0, crosswalk 3.11.0).
+
+### 45.1 C-03, the coverage filter in the URL
+
+The coverage filter was module state (`fwFilter`), reset whenever the reader left a framework page, and could not be
+linked. It now reads `?cov=` through `covOf(fid)`, written with `setQuery` (`replaceState`, so no history entry). The
+four URL rules hold: no key means no filter; other routes ignore the key; an invalid value is unfiltered. One
+refinement to rule 3: a valid tier with no rows in this framework (for example `cov=Direct Support` on NIST AI RMF,
+which has no Direct rows) is also treated as invalid, because honouring it would render an empty page with no
+button pressed. AUTHORING's URL table marks `cov` implemented.
+
+### 45.2 C-03, Download CSV
+
+- Views: framework (after the coverage, tier, and no-seat-tier filters), solution (primary and contributing, with a
+  `solution_role` column), matrix cell, search, and the lens. Not the row view, which is one row with its own link.
+- The row set comes from the view, so the button's count and the file agree; the order is read from the rendered
+  page at click time, because the framework view regroups rows by domain and control.
+- Format: RFC 4180, CRLF, UTF-8 byte-order mark (Excel otherwise misreads `§` and en dashes). Cells starting with
+  `=`, `+`, `-`, `@`, a tab, or a carriage return are prefixed with an apostrophe (OWASP CSV injection).
+- `row_url` is the hosted public link, built from the canonical link, so a CSV saved from a `file://` copy still
+  links to the public row.
+- Download is a Blob and an `<a download>`; no library, and it works from `file://`.
+
+### 45.3 E-02, the AI lens
+
+- `build/lenses.py`, resolved into `meta.lenses` by `assemble.py`; no row-level field, so no row moved.
+- Membership, 55 rows across six frameworks: ISO/IEC 42001 (18) and NIST AI RMF (23) whole; SSPA DPR domain
+  "K AI Systems" (7); and seven rows by id: `dpr-j40`, `iso-a-8-16-mdc`, `csf-pr-ds-10`, `csf-de-cm-03-ai`,
+  `csf-de-cm-03-defender`, `csf-de-cm-09-mdc`, `gdpr-35`. The plan said five frameworks; it is six, because
+  `iso-a-8-16-mdc` brings ISO/IEC 27001 in. Corrected here and in the changelog.
+- The term rule (`ai`, `copilot`, `generative` as whole words) runs on `control_intent`, `capability_detail`, and
+  `how_it_supports` only. Over those fields it matches exactly the seven rows above. Run over every prose field it
+  matched 26, the extra 19 being Defender for Cloud rows whose licensing string names the AI threat-protection
+  plan; a looser term list that added "agent" and "model" caught Defender's endpoint agent and pricing models.
+- `excluded` is empty: no matching row was left out.
+- The page is `#/lens/<id>`, under the Industries tab, linked from a "Read across frameworks" card below the
+  industry cards. It shows the rule in words, a coverage bar, and the rows grouped by framework.
+
+### 45.4 Gate
+
+`python -m unittest discover -s tests`: 41 pass (5 new in `Lenses`). `assemble.py --check --strict-maintenance`:
+exit 0. JSON diff against 3.8.0: `meta.version`, `meta.brand`, and the new `meta.lenses`; rows identical. Spelling
+lint and em-dash guards clean. `axe_check.mjs`: 0 violation nodes across 26 routes × 2 themes. A headless
+browser check (not committed) passed 38 assertions, among them: the lens renders `row_ids` in order; every lens
+CSV field round-trips to the JSON; screen order equals file order on a framework page filtered by both `cov` and
+`tier`; a coverage click writes `cov` without a history entry and returns focus to the button; and the
+button's real download is byte-identical to the generated text.
