@@ -47,6 +47,11 @@ MAX_RETRIES = 4
 #
 # Status is matched per host, never globally: ftc.gov answers this script with 404 for a page
 # that exists, so 404 is accepted for ftc.gov alone. A genuine 404 on any other host stays BROKEN.
+#
+# A host that serves more than one cited page records each under "pages" (canonical URL ->
+# checked/saw), so one page's hand check never vouches for another (3.7.0: iso.org gained the
+# ISO/IEC 42001 page). A cited page on such a host with no record of its own is reported as
+# never checked and fails the sweep until a person opens it and records what they saw.
 WAF_HOSTS = {
     "dodcio.defense.gov": {"statuses": (403,), "checked": "2026-11-26",
                            "saw": "CMMC program page, with the Phase II suspension notice"},
@@ -54,8 +59,12 @@ WAF_HOSTS = {
                            "saw": "The Security Rule | HHS.gov"},
     "www.ftc.gov":        {"statuses": (403, 404), "checked": "2026-11-26",
                            "saw": "Safeguards Rule | Federal Trade Commission"},
-    "www.iso.org":        {"statuses": (403,), "checked": "2026-11-26",
-                           "saw": "ISO/IEC 27001:2022, Edition 3, one amendment (Amd 1:2024)"},
+    "www.iso.org":        {"statuses": (403,), "pages": {
+        "https://www.iso.org/standard/27001": {"checked": "2026-11-26",
+            "saw": "ISO/IEC 27001:2022, Edition 3, one amendment (Amd 1:2024)"},
+        "https://www.iso.org/standard/81230.html": {"checked": "2026-11-28",
+            "saw": "ISO/IEC 42001:2023, Published, Edition 1 (2023), no amendment listed"},
+    }},
 }
 HAND_CHECK_MAX_DAYS = 90
 
@@ -192,6 +201,12 @@ def main():
         print("\nCHECK BY HAND (the host refuses scripts; open each in a browser):")
         for r in waf:
             entry = WAF_HOSTS[urlsplit(r["url"]).netloc.lower()]
+            if "pages" in entry:
+                entry = entry["pages"].get(canonical(r["url"]))
+                if entry is None:
+                    stale_hand_checks += 1
+                    print(f"  {r['url']}\n    never checked by hand  << open it in a browser and add it to WAF_HOSTS")
+                    continue
             age = (today - datetime.date.fromisoformat(entry["checked"])).days
             flag = ""
             if age > HAND_CHECK_MAX_DAYS:
@@ -205,7 +220,7 @@ def main():
         print(f"\nreport -> {args.json}")
 
     if stale_hand_checks:
-        print(f"\n{stale_hand_checks} hand check(s) older than {HAND_CHECK_MAX_DAYS} days.")
+        print(f"\n{stale_hand_checks} hand check(s) missing or older than {HAND_CHECK_MAX_DAYS} days.")
     return 1 if counts.get("BROKEN") or counts.get("REDIRECT") or stale_hand_checks else 0
 
 

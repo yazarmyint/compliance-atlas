@@ -41,10 +41,20 @@ class WafRegistry(unittest.TestCase):
         today = datetime.date.today()
         for host, entry in check_urls.WAF_HOSTS.items():
             with self.subTest(host=host):
-                checked = datetime.date.fromisoformat(entry["checked"])
-                self.assertLessEqual(checked, today, "hand-check date is in the future")
-                self.assertTrue(entry["saw"].strip(), "record what the browser showed")
                 self.assertTrue(entry["statuses"], "list the status the host returns to scripts")
+                records = list(entry["pages"].values()) if "pages" in entry else [entry]
+                self.assertTrue(records, "a pages table must record at least one page")
+                for rec in records:
+                    checked = datetime.date.fromisoformat(rec["checked"])
+                    self.assertLessEqual(checked, today, "hand-check date is in the future")
+                    self.assertTrue(rec["saw"].strip(), "record what the browser showed")
+
+    def test_page_records_are_canonical_urls_on_their_own_host(self):
+        for host, entry in check_urls.WAF_HOSTS.items():
+            for url in entry.get("pages", {}):
+                with self.subTest(url=url):
+                    self.assertEqual(check_urls.canonical(url), url, "key pages by canonical URL")
+                    self.assertEqual(check_urls.urlsplit(url).netloc.lower(), host)
 
 
 if __name__ == "__main__":

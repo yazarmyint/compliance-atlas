@@ -303,3 +303,23 @@ claim 3.1.1. The docs-only records that shipped alongside (this file, docs/MAINT
 and the CHANGELOG clarifying line) touch no artifact and take no bump on their own. The full
 reasoning is recorded in AUDIT-FINDINGS §31; the CHANGELOG versioning policy gained a line
 stating the docs-only carve-out.
+
+---
+
+## Sessions 23 to 25 — AI frameworks (2026-11-27)
+
+The November 2026 review (REVIEW-2026-11, findings B-01 to B-03) took up AI for the first time. Decisions are in
+AUDIT-FINDINGS §41; this section records only what changed in the framework set.
+
+| Candidate | Decision | Shipped |
+|---|---|---|
+| **Microsoft SSPA DPR Section K** (AI Systems) | Mapped: rows added to a framework already shipped | 3.6.0, 7 rows (AUDIT-FINDINGS §42) |
+| **ISO/IEC 42001:2023** | **Selected, the twelfth framework.** Stable text, certifiable, and starting to appear in customer questionnaires; Annex A has enough technical controls for an honest fit once the six products' AI features are counted | 3.7.0, 18 rows (AUDIT-FINDINGS §43) |
+| **NIST AI RMF 1.0** with the Generative AI Profile | Selected, next. Its revision status is re-checked before authoring | Not yet |
+| **EU AI Act** | Deferred to a dated trigger (`TRG-EU-AI-ACT`, 2027-06-01), six months before the Annex III obligations apply | Not mapped |
+| **ISO/IEC 23894:2023** | Rejected: risk-management guidance, not certifiable. Compliance Manager offers a premium AI template for it | Not mapped |
+
+The ISO 42001 mapping is honest rather than full: 1 Direct, 11 Partial, 3 Evidence, and 3 boundary rows covering
+policy, roles, impact assessment, and data quality. Microsoft Agent 365 and Microsoft Foundry are reference-only
+products on these rows, the way Priva is on privacy rows.
+

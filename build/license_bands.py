@@ -83,7 +83,7 @@ BAND_ORDER = ("e3", "e5", "addon", "consumption", "na")
 # ---------------------------------------------------------------------------
 # THE MAPPING. (dict_name, key) -> (band, partial)
 #
-# One entry per licensing constant, 49 of them. This is the reviewed table: it is keyed
+# One entry per licensing constant, 51 of them. This is the reviewed table: it is keyed
 # on the CONSTANT COORDINATE, not on the 110 distinct prose strings those constants
 # compose into, and not on substring heuristics over prose that could silently
 # misclassify a future string. Each entry cites the constant's own text.
@@ -131,6 +131,10 @@ BANDS = {
     # a further per-seat license and consumption meters. partial, not a band change:
     # the seat floor is real and the extras are qualifications on top of it.
     ("LIC", "dspm_ai"): ("e5", True),
+    # "DLP that safeguards prompts is available to every user of Microsoft Copilot and Copilot Chat"; restricting
+    # Copilot from processing files and emails needs E5-class plans. F2 split: the floor is e3 (prompt DLP needs
+    # no Purview step-up), partial because file and email restriction does not work there. Session 25.
+    ("LIC", "dlp_copilot"): ("e3", True),
 
     # ---- Entra -------------------------------------------------------------
     # "P1 (included in Microsoft 365 E3/E5/E7 ...). Risk-based conditions additionally
@@ -152,6 +156,9 @@ BANDS = {
     ("ENTRA_LIC", "gov_lcw"): ("addon", False),
     # "Included with Microsoft Entra ID Free (all Microsoft cloud subscriptions)".
     ("ENTRA_LIC", "free"): ("e3", False),
+    # "Microsoft 365 E7 ... or a Microsoft Agent 365 license paired with at least Entra ID P1 or Microsoft 365 E3".
+    # Every route needs Agent 365, an add-on (or E7, above E5). F1 across the routes: addon, no partial. Session 25.
+    ("ENTRA_LIC", "agent_ca"): ("addon", False),
 
     # ---- Intune ------------------------------------------------------------
     # "included in Microsoft 365 bundles such as E3/E5/E7 and EMS E3/E5".

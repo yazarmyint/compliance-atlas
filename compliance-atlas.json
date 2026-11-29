@@ -1,12 +1,12 @@
 {
  "meta": {
   "title": "Compliance Atlas",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "brand": {
    "title": "Compliance Atlas",
    "working_title": false,
    "tagline": "Mapping frameworks to the Microsoft security stack",
-   "atlas_version": "3.6.0"
+   "atlas_version": "3.7.0"
   },
   "project": {
    "maintainer": "Yazar",
@@ -233,6 +233,18 @@
      "affects": [],
      "rows": [],
      "note": "Confirm on iso.org that ISO/IEC 27001:2022 with Amd 1:2024 is still the current edition and that no new amendment or revision has been published. iso.org refuses scripted clients, so read it in a browser. Added in pass 3 (2026-11-14), when the build gained the rule that every shipped framework has a currency trigger. The version was last confirmed at authoring in July 2026; this trigger has never been executed."
+    },
+    {
+     "id": "TRG-ISO42001-VERSION",
+     "type": "framework",
+     "framework": "iso-42001",
+     "cadence_days": 365,
+     "title": "ISO/IEC 42001 edition and amendments",
+     "next_review": "2027-11-28",
+     "last_executed": "2026-11-28",
+     "affects": [],
+     "rows": [],
+     "note": "Confirm on iso.org that ISO/IEC 42001:2023 is still the current edition and that no amendment or revision has been published. iso.org refuses scripted clients, so read it in a browser. At authoring (2026-11-27) the edition was taken from Microsoft's ISO 42001 offering page and the Compliance Manager regulations list, both naming the 2023 edition. 2026-11-28: the owner read iso.org/standard/81230.html in a browser: Published, Edition 1 (2023), no amendment listed. The browser pane loops on the site's bot check, so this check needs an ordinary browser."
     },
     {
      "id": "TRG-SOC2-TSC-VERSION",
@@ -787,6 +799,33 @@
      "note": "ADDED by PR-050, not migrated: MDC_LIC['workload'] carries the per-resource meters (including the 73M-transaction Storage threshold that PROJECT-REVIEW SS4.4 challenged and SS22.5 confirmed against pricing-page footnote 6) and had no trigger owner in the prose list. Consumption clock, re-derived from the Azure pricing page. 2026-11-14: meter names, the 73M Storage threshold, per-1K-token AI Services billing, the 30-day trial, and the 22% pre-purchase ceiling re-confirmed. The pricing page hides its per- unit columns from scripted and text reads, so the App Service and database billing units were not visible; check them in a full browser at the next pass."
     },
     {
+     "id": "TRG-AI-LICENSING",
+     "type": "licensing",
+     "cadence_days": 90,
+     "title": "AI and agent licensing: DLP for Copilot, Agent 365 gating, Purview agentic workloads",
+     "next_review": "2027-02-25",
+     "last_executed": "2026-11-27",
+     "affects": [
+      [
+       "LIC",
+       "dlp_copilot"
+      ],
+      [
+       "ENTRA_LIC",
+       "agent_ca"
+      ],
+      [
+       "ENTRA_GOV",
+       "agent"
+      ]
+     ],
+     "rows": [
+      "42001-a-9-2-dlp",
+      "42001-a-4-2-entra"
+     ],
+     "note": "Written 2026-11-27 (Session 25). Agent licensing moved twice in 2026 (Microsoft 365 E7 GA May 1; Defender agent posture to Agent 365 July 1), so this runs on a 90-day clock. Re-read the Purview service description's DLP for Microsoft Copilot section, the Entra licensing article's Agent ID and Conditional Access sections, and the Agent 365 service description's feature-availability table. Also check the service description's agentic-workloads section: on 2026-11-27 it said those workloads \"will be supported by\" E7 and Agent 365. Once that is present tense, decide whether any AI row should rest on it."
+    },
+    {
      "id": "TRG-EU-AI-ACT",
      "type": "watch",
      "cadence_days": null,
@@ -936,7 +975,7 @@
    "last_pass": "2026-11-14",
    "next_due": "2027-05-14"
   },
-  "description_meta": "Mapping frameworks to the Microsoft security stack. 385 control mappings across 11 compliance frameworks and 6 Microsoft security products, each rated for claim strength and verified against an official source."
+  "description_meta": "Mapping frameworks to the Microsoft security stack. 403 control mappings across 12 compliance frameworks and 6 Microsoft security products, each rated for claim strength and verified against an official source."
  },
  "products": {
   "purview": {
@@ -1579,6 +1618,34 @@
    ],
    "applies_to": "Controllers/processors handling EU residents' personal data (extraterritorial scope)",
    "notes": "Microsoft Priva (Subject Rights Requests, Privacy Risk Management) is the tooled privacy layer and appears only as a dependency per ground rules. Rows annotated for reuse against US state privacy laws (CPRA and peers) pending the v2 composite."
+  },
+  "iso-42001": {
+   "id": "iso-42001",
+   "name": "ISO/IEC 42001:2023",
+   "full_name": "ISO/IEC 42001:2023 Information technology — Artificial intelligence — Management system (Annex A controls)",
+   "version": "2023 (first edition; no amendment published)",
+   "authority": "ISO/IEC JTC 1/SC 42",
+   "official_source": "https://www.iso.org/standard/81230.html",
+   "document_url": "https://www.iso.org/standard/81230.html",
+   "compliance_manager_template": {
+    "exists": true,
+    "name": "ISO/IEC 42001:2023 (premium AI template)",
+    "note": "Verified on the Compliance Manager regulations list 2026-11-27, under Premium AI templates. Using it counts toward the organization's premium template licenses.",
+    "source": "https://learn.microsoft.com/purview/compliance-manager-regulations-list"
+   },
+   "domains": [
+    "A.2 AI policies",
+    "A.3 Internal organization",
+    "A.4 Resources for AI systems",
+    "A.5 Impact assessment",
+    "A.6 AI system life cycle",
+    "A.7 Data for AI systems",
+    "A.8 Information for interested parties",
+    "A.9 Use of AI systems",
+    "A.10 Third parties"
+   ],
+   "applies_to": "Organizations that develop, provide, or use AI systems and certify or align an AI management system to ISO/IEC 42001",
+   "notes": "Mapping covers Annex A controls where one of the six products does the work or evidences it, mostly for organizations deploying Microsoft Copilot, agents, and AI applications built on Azure. Policy, roles, impact assessment, and data-quality controls are management-system duties and sit in three boundary rows. The management-system clauses (4 to 10) are deliberately unmapped. Microsoft's own certification of its AI services covers Microsoft's management system, not the customer's."
   }
  },
  "industries": {
@@ -1666,10 +1733,11 @@
     "gdpr",
     "nist-csf-2",
     "hipaa-security",
-    "pci-dss-4"
+    "pci-dss-4",
+    "iso-42001"
    ],
    "note": "For software and technology providers running on cloud infrastructure, typically examined under SOC 2 and ISO 27001, with HIPAA or PCI applying when they touch health or payment data. Because production lives in the cloud, Defender for Cloud is the anchor, including free multicloud coverage for AWS and GCP.",
-   "note_detail": "HIPAA applies when handling PHI as a business associate; PCI when in the payment path. For SaaS providers the product runs on cloud infrastructure, so Defender for Cloud is the production-posture anchor: CC7.1 configuration/vulnerability detection rated Direct, the SOC 2 dashboard standard for cloud resources, and ISO A.5.23/A.8.9 cloud-service posture, with AWS/GCP multicloud coverage included via the free connectors."
+   "note_detail": "HIPAA applies when handling PHI as a business associate; PCI when in the payment path. For SaaS providers the product runs on cloud infrastructure, so Defender for Cloud is the production-posture anchor: CC7.1 configuration/vulnerability detection rated Direct, the SOC 2 dashboard standard for cloud resources, and ISO A.5.23/A.8.9 cloud-service posture, with AWS/GCP multicloud coverage included via the free connectors. ISO/IEC 42001, added in 3.7.0, applies once AI is part of the product or the way it is built, and is starting to appear in customer questionnaires. Its rows put Defender for Cloud on the AI workloads and Purview on how people use AI; policy, roles, and impact assessment stay unmapped."
   },
   "legal": {
    "name": "Legal & professional services",
@@ -16843,6 +16911,648 @@
    "status": "verified",
    "last_verified": "2026-11-14",
    "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-2-2",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.2.2",
+   "control_domain": "A.2 AI policies",
+   "control_intent": "Document an AI policy for the development or use of AI systems, aligned with the organization's other policies and reviewed at planned intervals.",
+   "purview_solution": "Compliance Manager",
+   "also_involves": [],
+   "capability_detail": "The ISO/IEC 42001:2023 premium AI template builds an assessment of improvement actions against the standard, tracks their implementation and testing status, and stores the evidence uploaded for each",
+   "how_it_supports": "Supplies evidence that the policy's commitments are being implemented and tracked, and gives the review a status record to work from. The policy itself, its approval, and its alignment with other organizational policies are management decisions written outside any product.",
+   "config_evidence_example": "ISO/IEC 42001:2023 assessment created from the premium AI template, scoped to the AI services in use",
+   "operational_evidence_example": "Assessment progress and improvement-action status exported for the AI policy review",
+   "related_microsoft": [],
+   "external_dependencies": "Approved AI policy document; management review records",
+   "legacy_dependencies": "",
+   "coverage": "Evidence Support Only",
+   "confidence": "Medium",
+   "license_requirement": "Compliance Manager: baseline included with Microsoft 365/Office 365 plans; premium regulation templates licensed separately (3 premium templates included at E5/A5/G5)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Compliance Manager: Available in GCC/GCC High/DoD; CMMC templates included by default for government tenants.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/purview/compliance-manager-regulations-list",
+    "https://learn.microsoft.com/purview/compliance-manager-assessments"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e3",
+   "license_band_partial": true
+  },
+  {
+   "id": "42001-a-3-boundary",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.3.2, A.3.3",
+   "control_domain": "A.3 Internal organization",
+   "control_intent": "Define and allocate roles and responsibilities for AI according to the organization's needs, and give people a process to report concerns about the organization's role in an AI system across its life cycle.",
+   "purview_solution": "None (boundary row)",
+   "also_involves": [],
+   "capability_detail": "n/a",
+   "how_it_supports": "Deliberate boundary row: assigning AI roles and running a concern-reporting process are organizational design. No mapped product performs them or produces evidence of them.",
+   "config_evidence_example": "n/a",
+   "operational_evidence_example": "n/a",
+   "related_microsoft": [],
+   "external_dependencies": "AI governance roles and responsibilities; concern-reporting or speak-up process",
+   "legacy_dependencies": "",
+   "coverage": "Not Covered",
+   "confidence": "High",
+   "license_requirement": "n/a",
+   "licensing_model": "n/a",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://www.iso.org/standard/81230.html"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "na",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-4-2",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.4.2",
+   "control_domain": "A.4 Resources for AI systems",
+   "control_intent": "Identify and document the resources each AI system needs at each life-cycle stage, and the other AI-related resources the organization relies on.",
+   "purview_solution": "DSPM",
+   "also_involves": [],
+   "capability_detail": "AI observability in Data Security Posture Management lists the AI apps and agents with activity in the last 30 days, Microsoft and third-party, with how many are high risk, how many had sensitive interactions, and the policies governing each agent",
+   "how_it_supports": "Keeps a living inventory of the AI apps and agents actually in use, which is the part of resource documentation that goes stale fastest. Models, training data, compute, tooling, and the people an AI system needs are documented elsewhere; an app that has had no activity in 30 days drops off the view.",
+   "config_evidence_example": "Data Security Posture Management set up with auditing and analytics on; collection policies for the non-Copilot AI apps in scope",
+   "operational_evidence_example": "AI observability inventory exported each quarter and reconciled to the AI resource register",
+   "related_microsoft": [
+    {
+     "product": "agent-365",
+     "solution": null,
+     "role": "contributing",
+     "note": "The Agent 365 registry holds the complete agent inventory, including agents without activity (if licensed)"
+    },
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Agents built on Foundry appear in the inventory once their interactions reach Purview"
+    }
+   ],
+   "external_dependencies": "AI resource register covering models, data, compute, tooling, and staff",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "DSPM: Microsoft 365 E5 or Microsoft Purview Suite (per DSPM get-started documentation; not yet a service-description row)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/purview/data-security-posture-management-learn-about",
+    "https://learn.microsoft.com/purview/ai-agents"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-4-2-entra",
+   "product": "entra",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.4.2",
+   "control_domain": "A.4 Resources for AI systems",
+   "control_intent": "Identify and document the resources each AI system needs at each life-cycle stage, and the other AI-related resources the organization relies on.",
+   "purview_solution": "Conditional Access & Authentication",
+   "also_involves": [],
+   "capability_detail": "Microsoft Entra Agent ID gives each agent its own identity in the directory, created from an agent identity blueprint, with the permissions assigned to it; Conditional Access for agents then applies access policies to those agent identities",
+   "how_it_supports": "Documents the identity and access each agent holds, which is the resource record an access review or incident needs, and lets Conditional Access keep agents to what was approved. Only agents built on Agent ID appear; agents that authenticate as ordinary app registrations or run outside Entra do not, and the identity record says nothing about the model, data, or compute behind the agent.",
+   "config_evidence_example": "Agents registered with Agent ID through blueprints; Conditional Access policies targeting agent identities, first in report-only mode",
+   "operational_evidence_example": "Agent identity list with blueprints and permissions; Conditional Access sign-in logs for agent identities",
+   "related_microsoft": [
+    {
+     "product": "agent-365",
+     "solution": null,
+     "role": "contributing",
+     "note": "Conditional Access and identity governance for agents need an Agent 365 license; the Agent 365 registry also lists agents that have no Entra identity"
+    }
+   ],
+   "external_dependencies": "AI resource register for non-identity resources; migration of legacy app registrations to Agent ID",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Agent identities: Included with Microsoft Entra ID Free (all Microsoft cloud subscriptions). Conditional Access for agents through Microsoft Entra Agent ID: Microsoft 365 E7 (which includes Microsoft Agent 365 and Microsoft Entra Suite), or a Microsoft Agent 365 license paired with at least Microsoft Entra ID P1 or Microsoft 365 E3; agent risk-based policies need Microsoft Entra ID P2 or Microsoft 365 E5 with Agent 365. Agent 365 is an add-on to Microsoft 365 E5/A5 and Business Premium, or to Microsoft Defender Suite with Microsoft Purview Suite.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Microsoft Entra Agent ID: available in GCC per the Agent 365 service description, which does not state GCC High or DoD availability. Agent 365 met FedRAMP High controls on Oct 1, 2026, with final authorization pending, so confirm agent features per tenant before relying on them in GCC High or DoD.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/entra/agent-id/what-is-microsoft-entra-agent-id",
+    "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+    "https://learn.microsoft.com/entra/fundamentals/licensing"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e3",
+   "license_band_partial": true
+  },
+  {
+   "id": "42001-a-4-4-mdc",
+   "product": "defender-cloud",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.4.4, A.4.5",
+   "control_domain": "A.4 Resources for AI systems",
+   "control_intent": "Document the tooling and the system and computing resources AI systems use.",
+   "purview_solution": "Defender CSPM",
+   "also_involves": [],
+   "capability_detail": "AI security posture management discovers deployed AI workloads in Azure OpenAI, Azure AI Foundry, Azure Machine Learning, Amazon Bedrock, and Google Vertex AI into an AI bill of materials, and finds vulnerable generative AI libraries such as TensorFlow, PyTorch, and LangChain in code, infrastructure as code, and container images",
+   "how_it_supports": "Produces the cloud-hosted part of the record automatically: which AI services, models, and libraries are deployed, and where. Tooling that runs outside the connected clouds, on-premises compute, and the capacity planning behind each resource stay in the supplier's own records.",
+   "config_evidence_example": "Defender CSPM on for the subscriptions and AWS or GCP connectors that host AI workloads; code repositories connected for library scanning",
+   "operational_evidence_example": "AI bill of materials export attached to the AI resource register; AI library findings with remediation dates",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Foundry accounts and projects appear in the AI bill of materials"
+    }
+   ],
+   "external_dependencies": "AI resource register for tooling and compute outside the connected clouds",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Defender CSPM: consumption-priced per billable resource per month. It protects all multicloud workloads but bills only on servers, storage accounts, databases (OSS/SQL incl. servers-on-machines), and serverless resources (conversion ratios apply). 30-day free trial on first enablement; a 1-year pre-purchase plan (Commit Units) discounts up to 22%.",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Defender for AI Services and AI security posture management (Defender CSPM) are GA in Azure Government. Suspicious prompt evidence, the Data & AI security dashboard, and DevOps security, which scans code and infrastructure as code, are not available there.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/azure/defender-for-cloud/ai-security-posture"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-5-boundary",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.5.2–A.5.5",
+   "control_domain": "A.5 Impact assessment",
+   "control_intent": "Run an AI system impact assessment process, document its results, and assess the potential effects of AI systems on individuals, groups, and society.",
+   "purview_solution": "None (boundary row)",
+   "also_involves": [],
+   "capability_detail": "n/a",
+   "how_it_supports": "Deliberate boundary row kept coarse (uniform verdict across the four controls): impact assessment is a judgment about consequences for people and society. No mapped product performs it; Compliance Manager can track the action, which A.2.2 already covers.",
+   "config_evidence_example": "n/a",
+   "operational_evidence_example": "n/a",
+   "related_microsoft": [],
+   "external_dependencies": "AI system impact assessment methodology and records; responsible-AI review board",
+   "legacy_dependencies": "",
+   "coverage": "Not Covered",
+   "confidence": "High",
+   "license_requirement": "n/a",
+   "licensing_model": "n/a",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://www.iso.org/standard/81230.html"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "na",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-6-2-6-mdc",
+   "product": "defender-cloud",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.6.2.6",
+   "control_domain": "A.6 AI system life cycle",
+   "control_intent": "Define what operating and monitoring an AI system involves, including repairs, updates, and support, and carry it out.",
+   "purview_solution": "Workload Protection Plans",
+   "also_involves": [],
+   "capability_detail": "Defender for AI Services monitors Azure OpenAI and Azure AI model inference deployments in real time, using Azure AI Content Safety Prompt Shields and Microsoft threat intelligence, and alerts on jailbreak attempts, data leakage, data poisoning, and credential theft. Text only: image and audio are not scanned",
+   "how_it_supports": "Implements the security part of operational monitoring for AI workloads hosted in Azure, with no detection engineering of the supplier's own. Monitoring for accuracy, drift, and harmful output that is not an attack, and the repair and update process, belong to the AI platform's evaluation tooling and the supplier's engineering.",
+   "config_evidence_example": "Defender for AI Services on for every subscription with AI deployments in scope; suspicious prompt evidence enabled",
+   "operational_evidence_example": "AI alert history by deployment; triage and resolution record for each alert",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Model deployments in Foundry are the resources monitored"
+    }
+   ],
+   "external_dependencies": "Model quality and drift monitoring; change process for model and prompt updates",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Consumption-priced per protected resource, metered by plan: Defender for Storage per storage account/month plus per-transaction overage above 73M/month and per-GB malware scanning; Defender for Databases per database server (Cosmos DB per provisioned RU); Defender for Containers per vCore of Kubernetes worker nodes (includes a monthly image-scan allowance); Defender for App Service per app instance; Defender for Key Vault per vault/month; Defender for Resource Manager per subscription/month; Defender for APIs by call-volume plan tier (Plans 1–5); AI Services per 1K tokens. 30-day free trial on first enablement (malware scanning excluded).",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Defender for AI Services and AI security posture management (Defender CSPM) are GA in Azure Government. Suspicious prompt evidence, the Data & AI security dashboard, and DevOps security, which scans code and infrastructure as code, are not available there.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/azure/defender-for-cloud/ai-threat-protection"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-6-2-6-sentinel",
+   "product": "sentinel",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.6.2.6",
+   "control_domain": "A.6 AI system life cycle",
+   "control_intent": "Define what operating and monitoring an AI system involves, including repairs, updates, and support, and carry it out.",
+   "purview_solution": "Analytics Rules & Detections",
+   "also_involves": [],
+   "capability_detail": "Defender for Cloud AI alerts and Defender for Cloud Apps alerts ingest free; the Microsoft Copilot connector brings Copilot and other AI audit records into the CopilotActivity table, where scheduled analytics rules correlate AI activity with sign-in, endpoint, and other security data",
+   "how_it_supports": "Extends AI monitoring past any single product: an AI alert can be correlated with the same user's other activity, and rules written against AI audit records catch patterns no product alerts on. It monitors security only; operational health and quality of the AI system are measured elsewhere.",
+   "config_evidence_example": "Microsoft Copilot and Defender connectors enabled; analytics rules over CopilotActivity and SecurityAlert",
+   "operational_evidence_example": "Analytics rule inventory for AI activity; incidents raised by those rules with their resolution",
+   "related_microsoft": [
+    {
+     "product": "defender-cloud",
+     "solution": "Workload Protection Plans",
+     "role": "contributing",
+     "note": "Defender for AI Services supplies the AI threat alerts"
+    },
+    {
+     "product": "purview",
+     "solution": "Audit",
+     "role": "contributing",
+     "note": "Purview Audit is the source of the AI interaction records"
+    }
+   ],
+   "external_dependencies": "Detection engineering for AI-specific patterns; AI operations monitoring",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Sentinel is consumption-priced on data ingestion (no per-user license): pay-as-you-go per GB into the analytics tier, or commitment tiers from 100 GB/day at discounted effective rates; simplified pricing combines Log Analytics + Sentinel meters. A 50 GB/day commitment tier launched Oct 1, 2025 and remains in public preview: its promotional pricing was extended through Dec 31, 2026, and customers who sign up in that window lock in the discounted rate through Mar 31, 2027. Free data sources: Office 365 audit activity (SharePoint/Exchange/Teams), Azure Activity, and all Microsoft Defender security alerts/incidents ingest at no charge. Microsoft 365 E7/E5/A5/F5/G5 and their Security counterparts additionally get a data grant of up to 5 MB/user/day covering Entra ID sign-in/audit logs, Defender for Cloud Apps shadow-IT discovery, Purview Information Protection logs, and Defender XDR advanced-hunting tables; the grant requires an Enterprise, Enterprise Subscription, or CSP agreement, and raw Microsoft logs beyond it are paid ingestion.",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Sentinel in the Defender portal: all generally-available unified-SecOps features are supported in GCC, GCC High, and DoD (portal URLs security.microsoft.us / security.apps.mil); preview features are commercial-cloud only; in GCC, advanced-hunting queries spanning both Sentinel and Defender XDR tables are not supported.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/azure/azure-monitor/reference/tables/copilotactivity",
+    "https://learn.microsoft.com/azure/sentinel/billing",
+    "https://learn.microsoft.com/azure/sentinel/threat-detection"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-6-2-8",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.6.2.8",
+   "control_domain": "A.6 AI system life cycle",
+   "control_intent": "Decide at which life-cycle phases an AI system keeps event logs, and keep them at least while it is in use.",
+   "purview_solution": "Audit",
+   "also_involves": [],
+   "capability_detail": "Audit (Standard) records user interactions with Microsoft Copilot and with custom AI applications built on Microsoft Copilot Studio and Microsoft Foundry: who interacted, when, in which service, which files a response drew on, and whether a policy blocked access. Interactions with non-Microsoft AI applications are recorded under pay-as-you-go billing",
+   "how_it_supports": "Directly implements event logging for the AI systems in its scope, in use and without configuration beyond auditing being on: each interaction is a searchable, retained record. AI systems outside that scope, and development and test phases, need their own logs, and Audit (Standard) keeps records for 180 days unless longer retention is licensed.",
+   "config_evidence_example": "Auditing on for the tenant; pay-as-you-go billing enabled where non-Microsoft AI applications are in scope",
+   "operational_evidence_example": "Audit search export of AI interaction records for a sample period",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Interaction records for custom AI applications built on Foundry are included in Audit (Standard)"
+    }
+   ],
+   "external_dependencies": "Logging for AI systems outside Microsoft-supported apps; development and test logs",
+   "legacy_dependencies": "",
+   "coverage": "Direct Support",
+   "confidence": "Medium",
+   "license_requirement": "Audit (Standard): included across Microsoft 365/Office 365 enterprise, government, and business plans (180-day retention)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Audit (Standard/Premium) incl. 1-year and 10-year retention: Available in GCC High/DoD.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/purview/audit-copilot",
+    "https://learn.microsoft.com/purview/audit-solutions-overview"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e3",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-6-2-8-sentinel",
+   "product": "sentinel",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.6.2.8",
+   "control_domain": "A.6 AI system life cycle",
+   "control_intent": "Decide at which life-cycle phases an AI system keeps event logs, and keep them at least while it is in use.",
+   "purview_solution": "Log Retention & Data Lake",
+   "also_involves": [],
+   "capability_detail": "Brings AI audit records (the CopilotActivity table), AI alerts, and the custom AI application's own logs into one workspace, with analytics-tier retention up to two years and data lake retention up to twelve",
+   "how_it_supports": "Keeps AI event logs as long as the organization decides they are needed, beyond Purview Audit's default, and holds the logs of AI systems Purview does not see in the same place. It stores logs; whether each AI system emits the right events is decided in its own design.",
+   "config_evidence_example": "Microsoft Copilot connector and custom log ingestion for AI applications; table retention set to the logging decision for each AI system",
+   "operational_evidence_example": "Table retention settings for AI log tables; sample query over the oldest retained period",
+   "related_microsoft": [
+    {
+     "product": "purview",
+     "solution": "Audit",
+     "role": "contributing",
+     "note": "Purview Audit generates the AI interaction records Sentinel retains"
+    }
+   ],
+   "external_dependencies": "Event logging designed into each custom AI application",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "High",
+   "license_requirement": "Microsoft Sentinel is consumption-priced on data ingestion (no per-user license): pay-as-you-go per GB into the analytics tier, or commitment tiers from 100 GB/day at discounted effective rates; simplified pricing combines Log Analytics + Sentinel meters. A 50 GB/day commitment tier launched Oct 1, 2025 and remains in public preview: its promotional pricing was extended through Dec 31, 2026, and customers who sign up in that window lock in the discounted rate through Mar 31, 2027. Consumption-priced retention: analytics-tier retention beyond the included 90 days is billed per GB (extendable to 2 years); Microsoft Sentinel data lake total retention up to 12 years is billed per compressed GB/month (6:1 compression assumption) plus per-GB query/processing meters when archived data is scanned. These are the meters behind 12-month (PCI DSS) and multi-year (CMMC/800-53) retention mandates.",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Sentinel in the Defender portal: all generally-available unified-SecOps features are supported in GCC, GCC High, and DoD (portal URLs security.microsoft.us / security.apps.mil); preview features are commercial-cloud only; in GCC, advanced-hunting queries spanning both Sentinel and Defender XDR tables are not supported.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/azure/azure-monitor/reference/tables/copilotactivity",
+    "https://learn.microsoft.com/azure/sentinel/manage-table-tiers-retention"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-7-2",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.7.2",
+   "control_domain": "A.7 Data for AI systems",
+   "control_intent": "Define, document, and run data management processes for the data AI systems are developed and enhanced with.",
+   "purview_solution": "Information Protection",
+   "also_involves": [],
+   "capability_detail": "Sensitivity labels and their usage rights apply to the content Microsoft Copilot and agents draw on: content a user can view but not extract is not summarized, and new content Copilot creates inherits the highest-priority label of its sources",
+   "how_it_supports": "Carries a data-handling rule through to AI use for organizations whose AI systems are grounded in Microsoft 365 content: classification decided once governs what Copilot may read and how its output is labeled. Training and fine-tuning data for custom models, and the data management processes themselves, are outside it.",
+   "config_evidence_example": "Label taxonomy published with usage rights set for the most sensitive labels; labels applied to the sites and libraries Copilot grounds on",
+   "operational_evidence_example": "Label coverage of Copilot grounding locations; Copilot-created items carrying inherited labels",
+   "related_microsoft": [],
+   "external_dependencies": "Data management process for training and fine-tuning data; data catalog for AI datasets",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Manual sensitivity labeling: Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3 or Business Premium; also Office 365 E5/A5/E3/A3, Enterprise Mobility + Security E3/E5, OneDrive for Business (Plan 2), and Azure Information Protection Plan 1/Plan 2",
+   "licensing_model": "per_user",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/purview/ai-m365-copilot",
+    "https://learn.microsoft.com/purview/sensitivity-labels"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e3",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-7-boundary",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.7.3–A.7.6",
+   "control_domain": "A.7 Data for AI systems",
+   "control_intent": "Document how data for AI systems is acquired and selected, define and ensure its quality, record its provenance, and define how it is prepared.",
+   "purview_solution": "None (boundary row)",
+   "also_involves": [],
+   "capability_detail": "n/a",
+   "how_it_supports": "Deliberate boundary row kept coarse (uniform verdict across the four controls): data acquisition, quality, provenance, and preparation for model development are data-engineering duties. No mapped product performs them; classification and labeling apply to the data but say nothing about its quality or origin.",
+   "config_evidence_example": "n/a",
+   "operational_evidence_example": "n/a",
+   "related_microsoft": [],
+   "external_dependencies": "Data acquisition and selection criteria; data quality checks; provenance records; data preparation pipeline",
+   "legacy_dependencies": "",
+   "coverage": "Not Covered",
+   "confidence": "High",
+   "license_requirement": "n/a",
+   "licensing_model": "n/a",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://www.iso.org/standard/81230.html"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "na",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-8-4-defender",
+   "product": "defender-xdr",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.8.4",
+   "control_domain": "A.8 Information for interested parties",
+   "control_intent": "Plan and document how incidents involving an AI system are communicated to its users.",
+   "purview_solution": "Defender for Cloud Apps",
+   "also_involves": [],
+   "capability_detail": "Defender for Cloud Apps raises dedicated detections for suspicious Microsoft Copilot interactions, such as sensitive data reached through Copilot from a risky IP address, and these correlate in the Defender portal into incidents with Defender for AI Services alerts and the organization's other alerts",
+   "how_it_supports": "Gives the communication plan its input: an AI-related security incident arrives dated, scoped, and with the affected users identified, which is what a notification starts from. The plan, who is told, and what they are told are the organization's own; incidents that are not security events, such as a harmful output, raise nothing here.",
+   "config_evidence_example": "Defender for Cloud Apps connected to Microsoft 365; AI incidents tagged for the communication process",
+   "operational_evidence_example": "AI-related incident records linked to the communications sent to affected users",
+   "related_microsoft": [
+    {
+     "product": "defender-cloud",
+     "solution": "Workload Protection Plans",
+     "role": "contributing",
+     "note": "Defender for AI Services alerts for Azure-hosted AI workloads correlate into the same incidents"
+    }
+   ],
+   "external_dependencies": "AI incident communication plan; user notification templates",
+   "legacy_dependencies": "",
+   "coverage": "Evidence Support Only",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Defender for Cloud Apps: standalone or included in Enterprise Mobility + Security E5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security)/EDU/GOV/FLW, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/F5/G5 Information Protection and Governance. Conditional Access App Control additionally requires Microsoft Entra ID P1 licensing.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Defender for Cloud Apps: available in GCC, GCC High, and DoD as dedicated gov offerings (commercial-tenant MDCA must transition to the GCC version for gov eligibility).",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/security/security-for-ai/protect",
+    "https://learn.microsoft.com/defender-xdr/investigate-incidents"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-9-2-dlp",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.9.2",
+   "control_domain": "A.9 Use of AI systems",
+   "control_intent": "Define and document processes for the responsible use of AI systems.",
+   "purview_solution": "Data Loss Prevention",
+   "also_involves": [],
+   "capability_detail": "DLP policies on the Microsoft Copilot location stop Copilot from answering prompts that contain chosen sensitive information types and from processing files and emails with chosen sensitivity labels; Endpoint DLP warns or blocks users pasting or uploading sensitive content to third-party generative AI sites",
+   "how_it_supports": "Enforces the data-handling part of a responsible-use process at the moment of use, in Copilot and in browsers on onboarded devices. Responsible use also covers purposes, human oversight, and acceptable outputs, which the process defines and DLP cannot see.",
+   "config_evidence_example": "DLP policy on the Microsoft Copilot location for the most sensitive labels and information types; Endpoint DLP rule for the generative AI site group, first in simulation",
+   "operational_evidence_example": "DLP match and override records for Copilot and generative AI sites from Activity explorer",
+   "related_microsoft": [],
+   "external_dependencies": "Responsible AI use policy; user guidance and training",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "High",
+   "license_requirement": "DLP for Microsoft Copilot and Copilot Chat: DLP that safeguards prompts is available to every user of Microsoft Copilot and Copilot Chat, Business and Enterprise plans included; DLP that restricts Copilot from processing files and emails needs Microsoft 365 E5/A5, Office 365 E5/A5, Microsoft Purview Suite/EDU/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5 Information Protection and Governance; Endpoint DLP: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance (no Office 365 path; Endpoint DLP is Microsoft 365 only)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Endpoint DLP, Teams DLP, and on-premises scanner: Available in GCC/GCC High/DoD (Purview GCC High deployment guide).",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+    "https://learn.microsoft.com/purview/endpoint-dlp-learn-about"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e3",
+   "license_band_partial": true
+  },
+  {
+   "id": "42001-a-9-2-cc",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.9.2",
+   "control_domain": "A.9 Use of AI systems",
+   "control_intent": "Define and document processes for the responsible use of AI systems.",
+   "purview_solution": "Communication Compliance",
+   "also_involves": [],
+   "capability_detail": "Communication Compliance policies on generative AI locations review prompts and responses in Microsoft 365 Copilot and Copilot Chat, Copilot Studio agents, and connected AI apps for sensitive information, Prompt Shields matches, protected material, and inappropriate content, with reviewer remediation. Interactions outside Microsoft 365 Copilot are reviewed under pay-as-you-go billing",
+   "how_it_supports": "Checks whether use matches the responsible-use process after the fact and gives reviewers a way to act on what they find, with users pseudonymized by default. It reviews what people typed and received; it does not judge whether an AI system was the right tool for the purpose.",
+   "config_evidence_example": "Detect Microsoft Copilot interactions policy, scoped to the users of AI systems in scope",
+   "operational_evidence_example": "Policy match counts and remediation actions for AI interactions over the review period",
+   "related_microsoft": [],
+   "external_dependencies": "Responsible AI use policy; reviewer staffing and escalation",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Communication Compliance: Microsoft 365 E5/A5/G5, Office 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Insider Risk Management",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Communication Compliance core: Available in GCC High.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/purview/communication-compliance-copilot"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-9-2-irm",
+   "product": "purview",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.9.2",
+   "control_domain": "A.9 Use of AI systems",
+   "control_intent": "Define and document processes for the responsible use of AI systems.",
+   "purview_solution": "Insider Risk Management",
+   "also_involves": [],
+   "capability_detail": "The Risky AI usage policy template scores prompts and responses containing sensitive information in Microsoft 365 Copilot, Microsoft Copilot, and agents, and browsing to generative AI sites, which needs the Insider Risk browser extension; detections feed Adaptive Protection. Some generative AI indicators are pay-as-you-go",
+   "how_it_supports": "Finds the users whose AI use departs from the process and ranks them for investigation, so enforcement can tighten for those users through Adaptive Protection. It points at risky people, not at the process or the AI system.",
+   "config_evidence_example": "Risky AI usage policy enabled with browsing indicators; Insider Risk extension deployed to Edge or the Purview extension to Chrome",
+   "operational_evidence_example": "Alerts and cases from the Risky AI usage policy with their outcomes",
+   "related_microsoft": [],
+   "external_dependencies": "Responsible AI use policy; HR process for confirmed misuse",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Insider Risk Management: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Insider Risk Management",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "IRM core policies (data theft by departing users, general data leaks, forensic evidence): Available in GCC High; analytics and several policy templates in preview/development.",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/purview/insider-risk-management-policy-templates"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-9-4-defender",
+   "product": "defender-xdr",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.9.4",
+   "control_domain": "A.9 Use of AI systems",
+   "control_intent": "Use AI systems according to their intended uses and the documentation that comes with them.",
+   "purview_solution": "Defender for Cloud Apps",
+   "also_involves": [],
+   "capability_detail": "Cloud Discovery filters the more than a thousand generative AI apps in the cloud app catalog; marking an app Unsanctioned blocks it on devices onboarded to Defender for Endpoint, within about three hours, or warns and educates users instead",
+   "how_it_supports": "Enforces the choice of which AI apps the organization has approved for use, on managed devices. Whether a sanctioned app is used for its intended purpose is beyond it; that is for the responsible-use process and the A.9.2 controls.",
+   "config_evidence_example": "Generative AI apps reviewed and tagged Sanctioned or Unsanctioned; Defender for Endpoint network protection on; discovery policy alerting on new generative AI apps",
+   "operational_evidence_example": "Unsanctioned AI app list with block events; discovery alerts for new generative AI apps",
+   "related_microsoft": [],
+   "external_dependencies": "Approved AI app list with intended uses; process for requesting a new AI app",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Defender for Cloud Apps: standalone or included in Enterprise Mobility + Security E5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security)/EDU/GOV/FLW, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/F5/G5 Information Protection and Governance. Conditional Access App Control additionally requires Microsoft Entra ID P1 licensing.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Defender for Cloud Apps: available in GCC, GCC High, and DoD as dedicated gov offerings (commercial-tenant MDCA must transition to the GCC version for gov eligibility).",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/defender-cloud-apps/governance-discovery",
+    "https://learn.microsoft.com/defender-cloud-apps/mde-govern"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "42001-a-10-3-defender",
+   "product": "defender-xdr",
+   "framework": "iso-42001",
+   "framework_version": "2023",
+   "control_ref": "A.10.3",
+   "control_domain": "A.10 Third parties",
+   "control_intent": "Make sure the services, products, and materials obtained from AI suppliers fit the organization's approach to responsible AI development and use.",
+   "purview_solution": "Defender for Cloud Apps",
+   "also_involves": [],
+   "capability_detail": "The cloud app catalog gives each generative AI app a risk score built from more than 90 security, compliance, and legal risk factors, with the score's weights customizable",
+   "how_it_supports": "Supplies evidence for the supplier review of AI SaaS apps: a consistent security and compliance profile to compare candidates on. Responsible-AI fit, contract terms, and the supplier's own AI practices are judged in the supplier assessment, not from the score.",
+   "config_evidence_example": "Risk score weights reviewed for the organization; generative AI category reviewed before an app is sanctioned",
+   "operational_evidence_example": "Cloud app catalog risk profile exported into the AI supplier assessment",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Models obtained through Foundry come from Microsoft and other model providers; their fit is assessed outside the catalog"
+    }
+   ],
+   "external_dependencies": "AI supplier assessment and contract review",
+   "legacy_dependencies": "",
+   "coverage": "Evidence Support Only",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Defender for Cloud Apps: standalone or included in Enterprise Mobility + Security E5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security)/EDU/GOV/FLW, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/F5/G5 Information Protection and Governance. Conditional Access App Control additionally requires Microsoft Entra ID P1 licensing.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Defender for Cloud Apps: available in GCC, GCC High, and DoD as dedicated gov offerings (commercial-tenant MDCA must transition to the GCC version for gov eligibility).",
+   "sources": [
+    "https://www.iso.org/standard/81230.html",
+    "https://learn.microsoft.com/defender-cloud-apps/risk-score"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-27",
+   "license_band": "e5",
    "license_band_partial": false
   }
  ]

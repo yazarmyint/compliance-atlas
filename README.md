@@ -17,12 +17,12 @@ all. A **partial** badge marks rows where the band is the floor rather than the 
 
 ## What's in it
 
-**385 rows · 11 frameworks · 6 products** — every row `verified` against live sources.
+**403 rows · 12 frameworks · 6 products** — every row `verified` against live sources.
 
 | | |
 |---|---|
-| **Frameworks** | ISO/IEC 27001:2022 (57) · NIST SP 800-53 R5 subset (54) · NIST 800-171 R2 / CMMC L2 (46) · SOC 2 (41) · NIST CSF 2.0 (40) · Microsoft SSPA DPR (33) · HIPAA Security Rule (32) · PCI DSS v4.0.1 (31) · EU GDPR (24) · GLBA Safeguards Rule (21) · FERPA (6) |
-| **Products** | Purview (152) · Defender XDR (53) · Entra (48) · Sentinel (46) · Defender for Cloud (45) · Intune (41) |
+| **Frameworks** | ISO/IEC 27001:2022 (57) · NIST SP 800-53 R5 subset (54) · NIST 800-171 R2 / CMMC L2 (46) · SOC 2 (41) · NIST CSF 2.0 (40) · Microsoft SSPA DPR (33) · HIPAA Security Rule (32) · PCI DSS v4.0.1 (31) · EU GDPR (24) · GLBA Safeguards Rule (21) · ISO/IEC 42001:2023 (18) · FERPA (6) |
+| **Products** | Purview (162) · Defender XDR (56) · Entra (49) · Sentinel (48) · Defender for Cloud (47) · Intune (41) |
 | **Industry lenses** | 12 |
 
 Each framework is pinned to a specific published version, and each product's licensing strings come
@@ -68,7 +68,7 @@ identification only; this is an independent project, not affiliated with or endo
 | [`CHANGELOG.md`](CHANGELOG.md) | Reader-facing version history and the MAJOR/MINOR/PATCH policy |
 | [`docs/AUTHORING.md`](docs/AUTHORING.md) | Shipping state, file layout, row schema, and the add-a-framework / add-a-product procedures |
 | [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) | Dated maintenance triggers and the framework backlog |
-| [`FRAMEWORK-SELECTION.md`](FRAMEWORK-SELECTION.md) | Why these eleven frameworks; rejected candidates and their reasons |
+| [`FRAMEWORK-SELECTION.md`](FRAMEWORK-SELECTION.md) | Why these twelve frameworks; rejected candidates and their reasons |
 | [`AUDIT-FINDINGS.md`](AUDIT-FINDINGS.md) | Full audit trail: original source audit, per-increment QA, every declared edit |
 | [`PROJECT-REVIEW.md`](PROJECT-REVIEW.md) | Independent end-to-end review that set the publishing program |
 | [`CONTENT-REVIEW.md`](CONTENT-REVIEW.md) | Editorial consistency review of the rendered prose |

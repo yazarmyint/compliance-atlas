@@ -52,6 +52,47 @@ before 2.9.0 was ever public.
 
 ---
 
+## 3.7.0 — 2026-11-27
+
+ISO/IEC 42001:2023, the twelfth framework (Session 25, REVIEW-2026-11 finding B-02).
+
+**For readers.**
+
+- **ISO/IEC 42001:2023 (AI management system), Annex A: 18 rows.** The standard organizations certify an AI
+  management system against. The mapping is honest rather than full: 1 Direct, 11 Partial, 3 Evidence, and 3
+  boundary rows.
+  - **Purview (7):** Audit records AI interactions, the one Direct row (A.6.2.8, event logs); Data Security
+    Posture Management's AI observability inventory (A.4.2); sensitivity labels honored by Copilot (A.7.2);
+    DLP for Copilot and Endpoint DLP to generative AI sites, Communication Compliance over AI interactions, and
+    Insider Risk Management's Risky AI usage policy for responsible use (A.9.2); and Compliance Manager's
+    42001 template as evidence for the AI policy (A.2.2).
+  - **Defender XDR (3):** Defender for Cloud Apps for sanctioning or blocking generative AI apps (A.9.4), their
+    risk scores in the supplier review (A.10.3), and Copilot threat detections as the input to incident
+    communication (A.8.4).
+  - **Defender for Cloud (2):** the AI bill of materials (A.4.4, A.4.5) and AI threat protection for
+    operational monitoring (A.6.2.6).
+  - **Sentinel (2):** correlating AI alerts and AI audit records (A.6.2.6) and keeping AI logs as long as
+    the organization decides (A.6.2.8).
+  - **Entra (1):** agent identities in Microsoft Entra Agent ID, with Conditional Access for agents, as the
+    record of what each agent can reach (A.4.2).
+  - **Three boundary rows** for roles and concern reporting (A.3), impact assessment (A.5), and data
+    acquisition, quality, provenance, and preparation (A.7.3 to A.7.6).
+- The **SaaS & technology** lens includes ISO/IEC 42001.
+- New licensing statements, each re-read on the day: **DLP for Microsoft Copilot** (prompt protection for
+  every Copilot user; restricting files and emails needs E5-class plans) and **Conditional Access for agents**
+  (Microsoft 365 E7, or Agent 365 with Entra ID P1 or Microsoft 365 E3).
+
+**For consumers of `compliance-atlas.json`.** 18 rows added (403 in all), all in the new framework
+`iso-42001`, dated 2026-11-27. `frameworks` gains `iso-42001`; `industries.saas` gains it in `frameworks` and
+one sentence in `note_detail`. `meta.maintenance` gains `TRG-ISO42001-VERSION` (framework) and
+`TRG-AI-LICENSING` (licensing, 90 days). No existing row changed in any field.
+
+**Machinery.** The URL checker records hand checks per page for a host that serves more than one cited page,
+so the ISO 27001 page's hand check no longer vouches for the ISO 42001 page. A cited page on such a host with
+no record of its own is reported as never checked.
+
+**Why MINOR.** A framework added. Detail in AUDIT-FINDINGS §43.
+
 ## 3.6.0 — 2026-11-27
 
 DPR Section K: AI Systems (Session 24, REVIEW-2026-11 finding B-01). The first AI rows in the atlas.

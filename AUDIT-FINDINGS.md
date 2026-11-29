@@ -4275,3 +4275,95 @@ em-dash guards clean. URLs new to the atlas return 200. `axe_check.mjs`: 0 viola
 routes × 2 themes. On screen: `#/row/dpr-k57-mdc` renders both reference-only products in the
 Related Microsoft products block and the corrected Azure Government note; the DPR framework page shows
 "K AI Systems 7"; About names Agent 365 and Foundry. Merge held for owner review.
+
+## 43. ISO/IEC 42001:2023 (2026-11-27) — REVIEW-2026-11 B-02; v3.7.0
+
+Session 25, authored to the plan in §41.4. Every capability, licensing, and government claim on the new rows
+was re-read live on 2026-11-27. Control intent is paraphrased; nothing from the standard is stored.
+
+### 43.1 Edition
+
+Microsoft's ISO 42001 offering page (it links iso.org/standard/81230 for purchase) and the Compliance Manager
+regulations list, under Premium AI templates, both name ISO/IEC 42001:2023. iso.org itself could not be read
+from the session: the browser pane loops on a Cloudflare "verify you are human" check, which Claude does not
+complete. On 2026-11-28 the owner read iso.org/standard/81230.html in Firefox: **Published, Edition 1 (2023), no
+amendment listed**, and no last-reviewed line. That is recorded as the page's hand check in `tools/check_urls.py`
+WAF_HOSTS and as the first execution of `TRG-ISO42001-VERSION` (365 days, next 2027-11-28).
+
+### 43.2 Rows
+
+| Id | Ref | Product, solution | Coverage, confidence | Band |
+|---|---|---|---|---|
+| `42001-a-2-2` | A.2.2 | Purview, Compliance Manager | Evidence Support Only, Medium | e3 partial |
+| `42001-a-3-boundary` | A.3.2, A.3.3 | None (boundary row) | Not Covered, High | na |
+| `42001-a-4-2` | A.4.2 | Purview, DSPM | Partial Support, Medium | e5 |
+| `42001-a-4-2-entra` | A.4.2 | Entra, Conditional Access & Authentication | Partial Support, Medium | e3 partial |
+| `42001-a-4-4-mdc` | A.4.4, A.4.5 | Defender for Cloud, Defender CSPM | Partial Support, Medium | consumption |
+| `42001-a-5-boundary` | A.5.2–A.5.5 | None (boundary row) | Not Covered, High | na |
+| `42001-a-6-2-6-mdc` | A.6.2.6 | Defender for Cloud, Workload Protection Plans | Partial Support, Medium | consumption |
+| `42001-a-6-2-6-sentinel` | A.6.2.6 | Sentinel, Analytics Rules & Detections | Partial Support, Medium | consumption |
+| `42001-a-6-2-8` | A.6.2.8 | Purview, Audit | Direct Support, Medium | e3 |
+| `42001-a-6-2-8-sentinel` | A.6.2.8 | Sentinel, Log Retention & Data Lake | Partial Support, High | consumption |
+| `42001-a-7-2` | A.7.2 | Purview, Information Protection | Partial Support, Medium | e3 |
+| `42001-a-7-boundary` | A.7.3–A.7.6 | None (boundary row) | Not Covered, High | na |
+| `42001-a-8-4-defender` | A.8.4 | Defender XDR, Defender for Cloud Apps | Evidence Support Only, Medium | e5 |
+| `42001-a-9-2-dlp` | A.9.2 | Purview, Data Loss Prevention | Partial Support, High | e3 partial |
+| `42001-a-9-2-cc` | A.9.2 | Purview, Communication Compliance | Partial Support, Medium | e5 |
+| `42001-a-9-2-irm` | A.9.2 | Purview, Insider Risk Management | Partial Support, Medium | e5 |
+| `42001-a-9-4-defender` | A.9.4 | Defender XDR, Defender for Cloud Apps | Partial Support, Medium | e5 |
+| `42001-a-10-3-defender` | A.10.3 | Defender XDR, Defender for Cloud Apps | Evidence Support Only, Medium | e5 |
+
+As forecast: 1 Direct, 11 Partial, 3 Evidence, 3 boundary; Purview 7 plus the 3 boundary rows, Defender XDR 3,
+Defender for Cloud 2, Sentinel 2, Entra 1, Intune 0. The ids were blessed into the permanent roster with
+`update_row_ids.py --write` and become binding when merged.
+
+### 43.3 Where the rows differ from the plan
+
+- **The Entra row bands e3 partial, not addon.** §41.4 forecast addon for it, under ruling 9 (agent-gated rows
+  band addon). The evidence splits the row: Microsoft Entra Agent ID "is available for all Microsoft Entra
+  customers" (Entra licensing article), and only Conditional Access, identity governance, and ID Protection for
+  agents need Agent 365. The row maps both, so F3 gives the floor of the two (`ENTRA_LIC['free']` e3,
+  `ENTRA_LIC['agent_ca']` addon) with partial set. Banding it addon would hide the inventory a reader can reach
+  without Agent 365. `ENTRA_LIC['agent_ca']` itself bands addon as ruled. **Owner ruling 2026-11-27: keep e3
+  partial.** Ruling 9 applies to constants and to rows that rest only on agent-gated features.
+- **Two boundary rows are wider than planned.** A.3.2 became A.3.2 and A.3.3 (reporting of concerns), and A.5.2
+  became A.5.2 to A.5.5 (all four impact-assessment controls), so the boundary rows name every control in their
+  objective that no product performs, as the DPR Section K boundary row does.
+- **The three Defender XDR rows sit under Defender for Cloud Apps** and band on `DEFENDER_LIC['mdca']`. The
+  capabilities (generative AI app catalog, sanctioning, risk scores, Copilot threat detections) are Defender for
+  Cloud Apps features. Defender for AI Services alerts that correlate into the same incidents are consumption
+  priced and are a related-product pointer, not a licensing claim, under rule F6.
+- **No `LIC['ai_payg']`.** As in §42, pay-as-you-go for non-Microsoft AI apps is stated in the capability text
+  of the Audit, Communication Compliance, and Insider Risk rows rather than as a constant.
+
+### 43.4 Constants and triggers
+
+- `LIC['dlp_copilot']`, band e3 partial (F2: prompt DLP for every Copilot user; file and email restriction at
+  E5-class). From the service description's DLP for Microsoft Copilot section.
+- `ENTRA_LIC['agent_ca']`, band addon (F1 across E7 and Agent 365 routes). From the Entra licensing article
+  and the Conditional Access for agents page.
+- `ENTRA_GOV['agent']`: Agent ID available in GCC per the Agent 365 service description, which is silent on
+  GCC High and DoD; Agent 365 FedRAMP High authorization pending. Added to the 2026-11-27 entry of
+  `REVERIFIED_GOV_PASSES`.
+- `TRG-AI-LICENSING` (licensing, 90 days) owns the three, and carries the check on the Purview
+  agentic-workloads section, still future tense on 2026-11-27. `TRG-ISO42001-VERSION` (framework, 365 days).
+- No re-verification pass was added: the new constants were authored today, not re-verified, and a pass entry
+  would move the "last pass" date readers see.
+
+### 43.5 Machinery
+
+`tools/check_urls.py` WAF_HOSTS gained per-page records. A host-level hand check had vouched for every page on
+the host, so the new 42001 URL printed the ISO 27001 page's 2026-11-26 note. Pages on a host with a `pages`
+table now need their own record, and an unrecorded one is reported as never checked and fails the sweep.
+Tests cover both shapes.
+
+### 43.6 Gate
+
+`python -m unittest discover -s tests`: 36 pass. `assemble.py --check --strict-maintenance`: exit 0. JSON diff
+against 3.6.0: 18 rows added; no existing row changed in any field; `frameworks` gains `iso-42001`;
+`industries.saas` changed; `meta` changes are the version (also in `brand`), `maintenance`, and
+`description_meta`. Spelling lint and em-dash guards clean. URL sweep: 167 OK, 5 WAF, each with a
+hand check on record (the 42001 page's from 2026-11-28). `axe_check.mjs`: 0 violation nodes across 22 routes × 2 themes. On screen: the framework page shows
+the 1/11/3/3 coverage split and the tier filter; `#/row/42001-a-4-2-entra` shows the e3 partial band, the
+Agent 365 reference, and the government note. No stack rationale was needed: the only spread (A.6.2.8) has the
+namesake product, Audit, rating highest. Merge held for owner review.
