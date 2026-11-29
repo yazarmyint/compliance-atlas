@@ -306,7 +306,7 @@ stating the docs-only carve-out.
 
 ---
 
-## Sessions 23 to 25 — AI frameworks (2026-11-27)
+## Sessions 23 to 26 — AI frameworks (2026-11-27 to 2026-11-29)
 
 The November 2026 review (REVIEW-2026-11, findings B-01 to B-03) took up AI for the first time. Decisions are in
 AUDIT-FINDINGS §41; this section records only what changed in the framework set.
@@ -315,11 +315,16 @@ AUDIT-FINDINGS §41; this section records only what changed in the framework set
 |---|---|---|
 | **Microsoft SSPA DPR Section K** (AI Systems) | Mapped: rows added to a framework already shipped | 3.6.0, 7 rows (AUDIT-FINDINGS §42) |
 | **ISO/IEC 42001:2023** | **Selected, the twelfth framework.** Stable text, certifiable, and starting to appear in customer questionnaires; Annex A has enough technical controls for an honest fit once the six products' AI features are counted | 3.7.0, 18 rows (AUDIT-FINDINGS §43) |
-| **NIST AI RMF 1.0** with the Generative AI Profile | Selected, next. Its revision status is re-checked before authoring | Not yet |
+| **NIST AI RMF 1.0** | **Selected, the thirteenth framework.** Its revision was re-checked on 2026-11-29: announced, with no draft. Rows cite Core subcategories; the Generative AI Profile (NIST AI 600-1) is named as the companion profile, without citing its action ids | 3.8.0, 23 rows (AUDIT-FINDINGS §44) |
 | **EU AI Act** | Deferred to a dated trigger (`TRG-EU-AI-ACT`, 2027-06-01), six months before the Annex III obligations apply | Not mapped |
 | **ISO/IEC 23894:2023** | Rejected: risk-management guidance, not certifiable. Compliance Manager offers a premium AI template for it | Not mapped |
 
 The ISO 42001 mapping is honest rather than full: 1 Direct, 11 Partial, 3 Evidence, and 3 boundary rows covering
 policy, roles, impact assessment, and data quality. Microsoft Agent 365 and Microsoft Foundry are reference-only
 products on these rows, the way Priva is on privacy rows.
+
+The AI RMF mapping has no Direct row: 17 Partial, 2 Evidence, and 4 boundary rows. MAP is organizational from end
+to end and sits in one boundary row; the product rows cluster on AI inventory (GOVERN 1.6), production monitoring
+(MEASURE 2.4), disengaging AI apps and agents (MANAGE 2.4), and post-deployment monitoring (MANAGE 4.1). A
+revision is announced, so `TRG-AI-RMF-REVISION` runs every 90 days.
 

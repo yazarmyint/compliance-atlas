@@ -416,6 +416,18 @@ MAINTENANCE = [
              "regulations list, both naming the 2023 edition. 2026-11-28: the owner read iso.org/standard/81230.html in a "
              "browser: Published, Edition 1 (2023), no amendment listed. The browser pane loops on the site's bot "
              "check, so this check needs an ordinary browser."},
+    {"id": "TRG-AI-RMF-REVISION", "type": "framework", "framework": "nist-ai-rmf", "cadence_days": 90,
+     "title": "NIST AI RMF revision",
+     "next_review": "2027-02-27", "last_executed": "2026-11-29",
+     "affects": [], "rows": [],
+     "note": "Confirm on nist.gov/itl/ai-risk-management-framework whether the announced revision of AI RMF 1.0 "
+             "has a draft or a final version. On 2026-11-29 the page said 1.0 \"is being revised as part of the "
+             "White House AI Action Plan\", with no draft, version number, or date; a third-party blog claiming a "
+             "2.0 draft in April 2026 had no NIST source. Ninety days rather than a year because a revision is "
+             "announced and could renumber the subcategories every row cites. When a draft appears, diff its Core "
+             "against reference/nist-ai-100-1.txt. Also check whether the Generative AI Profile (NIST AI 600-1, "
+             "July 2024) has been revised, and the status of the Critical Infrastructure profile (concept note "
+             "April 7, 2026)."},
     {"id": "TRG-SOC2-TSC-VERSION", "type": "framework", "framework": "soc-2", "cadence_days": 365,
      "title": "SOC 2 Trust Services Criteria revision",
      "next_review": "2027-02-12", "last_executed": None,
@@ -748,7 +760,7 @@ MAINTENANCE = [
      "title": "AI and agent licensing: DLP for Copilot, Agent 365 gating, Purview agentic workloads",
      "next_review": "2027-02-25", "last_executed": "2026-11-27",
      "affects": [("LIC", "dlp_copilot"), ("ENTRA_LIC", "agent_ca"), ("ENTRA_GOV", "agent")],
-     "rows": ["42001-a-9-2-dlp", "42001-a-4-2-entra"],
+     "rows": ["42001-a-9-2-dlp", "42001-a-4-2-entra", "airmf-mg-3-1", "airmf-mg-2-4-entra"],
      "note": "Written 2026-11-27 (Session 25). Agent licensing moved twice in 2026 (Microsoft 365 E7 GA May 1; "
              "Defender agent posture to Agent 365 July 1), so this runs on a 90-day clock. Re-read the Purview "
              "service description's DLP for Microsoft Copilot section, the Entra licensing article's Agent ID and "
@@ -1658,6 +1670,7 @@ DEFENDER_URLS = {
     "mdca_govern": "https://learn.microsoft.com/defender-cloud-apps/governance-discovery",
     "mdca_mde_govern": "https://learn.microsoft.com/defender-cloud-apps/mde-govern",
     "mdca_risk_score": "https://learn.microsoft.com/defender-cloud-apps/risk-score",
+    "ai_discover": "https://learn.microsoft.com/security/security-for-ai/discover",
 }
 
 # Defender government-cloud notes (verified against the Defender XDR US Government page and the
@@ -1835,6 +1848,7 @@ MDC_URLS = {
     "apis": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-apis-introduction",
     "ai": "https://learn.microsoft.com/azure/defender-for-cloud/ai-threat-protection",
     "ai_spm": "https://learn.microsoft.com/azure/defender-for-cloud/ai-security-posture",
+    "ai_model": "https://learn.microsoft.com/azure/defender-for-cloud/ai-model-security",
     "alerts": "https://learn.microsoft.com/azure/defender-for-cloud/alerts-overview",
     "xdr_integration": "https://learn.microsoft.com/azure/defender-for-cloud/concept-integration-365",
     "export_siem": "https://learn.microsoft.com/azure/defender-for-cloud/export-to-siem",

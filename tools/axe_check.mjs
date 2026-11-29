@@ -56,6 +56,8 @@ const ALL_ROUTES = [
   "#/framework/sspa-dpr",                            // 3.6.0: the framework that gained the AI Systems section
   "#/framework/iso-42001",                           // 3.7.0: the ISO/IEC 42001 framework, three boundary rows included
   "#/row/42001-a-4-2-entra",                         // 3.7.0: an e3-partial Entra row with an Agent 365 reference
+  "#/framework/nist-ai-rmf",                         // 3.8.0: the NIST AI RMF framework, four boundary rows included
+  "#/row/airmf-mg-2-4-entra",                        // 3.8.0: an addon-band Entra row with an Agent 365 reference
   "#/row/no-such-row",                               // PR-004 row deep link, invalid id (not-found state)
 ];
 

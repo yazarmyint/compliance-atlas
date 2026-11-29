@@ -1,12 +1,12 @@
 {
  "meta": {
   "title": "Compliance Atlas",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "brand": {
    "title": "Compliance Atlas",
    "working_title": false,
    "tagline": "Mapping frameworks to the Microsoft security stack",
-   "atlas_version": "3.7.0"
+   "atlas_version": "3.8.0"
   },
   "project": {
    "maintainer": "Yazar",
@@ -245,6 +245,18 @@
      "affects": [],
      "rows": [],
      "note": "Confirm on iso.org that ISO/IEC 42001:2023 is still the current edition and that no amendment or revision has been published. iso.org refuses scripted clients, so read it in a browser. At authoring (2026-11-27) the edition was taken from Microsoft's ISO 42001 offering page and the Compliance Manager regulations list, both naming the 2023 edition. 2026-11-28: the owner read iso.org/standard/81230.html in a browser: Published, Edition 1 (2023), no amendment listed. The browser pane loops on the site's bot check, so this check needs an ordinary browser."
+    },
+    {
+     "id": "TRG-AI-RMF-REVISION",
+     "type": "framework",
+     "framework": "nist-ai-rmf",
+     "cadence_days": 90,
+     "title": "NIST AI RMF revision",
+     "next_review": "2027-02-27",
+     "last_executed": "2026-11-29",
+     "affects": [],
+     "rows": [],
+     "note": "Confirm on nist.gov/itl/ai-risk-management-framework whether the announced revision of AI RMF 1.0 has a draft or a final version. On 2026-11-29 the page said 1.0 \"is being revised as part of the White House AI Action Plan\", with no draft, version number, or date; a third-party blog claiming a 2.0 draft in April 2026 had no NIST source. Ninety days rather than a year because a revision is announced and could renumber the subcategories every row cites. When a draft appears, diff its Core against reference/nist-ai-100-1.txt. Also check whether the Generative AI Profile (NIST AI 600-1, July 2024) has been revised, and the status of the Critical Infrastructure profile (concept note April 7, 2026)."
     },
     {
      "id": "TRG-SOC2-TSC-VERSION",
@@ -821,7 +833,9 @@
      ],
      "rows": [
       "42001-a-9-2-dlp",
-      "42001-a-4-2-entra"
+      "42001-a-4-2-entra",
+      "airmf-mg-3-1",
+      "airmf-mg-2-4-entra"
      ],
      "note": "Written 2026-11-27 (Session 25). Agent licensing moved twice in 2026 (Microsoft 365 E7 GA May 1; Defender agent posture to Agent 365 July 1), so this runs on a 90-day clock. Re-read the Purview service description's DLP for Microsoft Copilot section, the Entra licensing article's Agent ID and Conditional Access sections, and the Agent 365 service description's feature-availability table. Also check the service description's agentic-workloads section: on 2026-11-27 it said those workloads \"will be supported by\" E7 and Agent 365. Once that is present tense, decide whether any AI row should rest on it."
     },
@@ -969,13 +983,13 @@
   },
   "verified_range": {
    "earliest": "2026-07-16",
-   "latest": "2026-11-27"
+   "latest": "2026-11-29"
   },
   "reverification_schedule": {
    "last_pass": "2026-11-14",
    "next_due": "2027-05-14"
   },
-  "description_meta": "Mapping frameworks to the Microsoft security stack. 403 control mappings across 12 compliance frameworks and 6 Microsoft security products, each rated for claim strength and verified against an official source."
+  "description_meta": "Mapping frameworks to the Microsoft security stack. 426 control mappings across 13 compliance frameworks and 6 Microsoft security products, each rated for claim strength and verified against an official source."
  },
  "products": {
   "purview": {
@@ -1646,6 +1660,29 @@
    ],
    "applies_to": "Organizations that develop, provide, or use AI systems and certify or align an AI management system to ISO/IEC 42001",
    "notes": "Mapping covers Annex A controls where one of the six products does the work or evidences it, mostly for organizations deploying Microsoft Copilot, agents, and AI applications built on Azure. Policy, roles, impact assessment, and data-quality controls are management-system duties and sit in three boundary rows. The management-system clauses (4 to 10) are deliberately unmapped. Microsoft's own certification of its AI services covers Microsoft's management system, not the customer's."
+  },
+  "nist-ai-rmf": {
+   "id": "nist-ai-rmf",
+   "name": "NIST AI RMF 1.0",
+   "full_name": "NIST Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+   "version": "1.0 (January 26, 2023); a revision is announced, with no draft published",
+   "authority": "NIST",
+   "official_source": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "document_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+   "compliance_manager_template": {
+    "exists": true,
+    "name": "NIST AI Risk Management Framework (RMF) 1.0 (premium AI template)",
+    "note": "Verified on the Compliance Manager regulations list 2026-11-29. Using it counts toward the organization's premium template licenses.",
+    "source": "https://learn.microsoft.com/purview/compliance-manager-regulations-list"
+   },
+   "domains": [
+    "GOVERN",
+    "MAP",
+    "MEASURE",
+    "MANAGE"
+   ],
+   "applies_to": "US federal agencies and their contractors, and organizations that adopt the AI RMF as their AI risk management baseline (voluntary framework; outcome-based)",
+   "notes": "Rows cite AI RMF Core subcategories. The Generative AI Profile (NIST AI 600-1, July 2024) is the companion profile for generative AI and suggests actions under the same subcategories; its action ids are not cited. Subcategories are outcomes, so coverage reads as the share of the outcome each product carries for the AI systems it can see. MAP and most of GOVERN are organizational and sit in boundary rows. NIST has announced a revision of 1.0 under the White House AI Action Plan; on 2026-11-29 no draft had been published."
   }
  },
  "industries": {
@@ -1734,10 +1771,11 @@
     "nist-csf-2",
     "hipaa-security",
     "pci-dss-4",
-    "iso-42001"
+    "iso-42001",
+    "nist-ai-rmf"
    ],
    "note": "For software and technology providers running on cloud infrastructure, typically examined under SOC 2 and ISO 27001, with HIPAA or PCI applying when they touch health or payment data. Because production lives in the cloud, Defender for Cloud is the anchor, including free multicloud coverage for AWS and GCP.",
-   "note_detail": "HIPAA applies when handling PHI as a business associate; PCI when in the payment path. For SaaS providers the product runs on cloud infrastructure, so Defender for Cloud is the production-posture anchor: CC7.1 configuration/vulnerability detection rated Direct, the SOC 2 dashboard standard for cloud resources, and ISO A.5.23/A.8.9 cloud-service posture, with AWS/GCP multicloud coverage included via the free connectors. ISO/IEC 42001, added in 3.7.0, applies once AI is part of the product or the way it is built, and is starting to appear in customer questionnaires. Its rows put Defender for Cloud on the AI workloads and Purview on how people use AI; policy, roles, and impact assessment stay unmapped."
+   "note_detail": "HIPAA applies when handling PHI as a business associate; PCI when in the payment path. For SaaS providers the product runs on cloud infrastructure, so Defender for Cloud is the production-posture anchor: CC7.1 configuration/vulnerability detection rated Direct, the SOC 2 dashboard standard for cloud resources, and ISO A.5.23/A.8.9 cloud-service posture, with AWS/GCP multicloud coverage included via the free connectors. ISO/IEC 42001, added in 3.7.0, applies once AI is part of the product or the way it is built, and is starting to appear in customer questionnaires. Its rows put Defender for Cloud on the AI workloads and Purview on how people use AI; policy, roles, and impact assessment stay unmapped. The NIST AI RMF, added in 3.8.0, is the US counterpart customers cite as their AI risk baseline; its rows reuse the same AI capabilities, keyed to the RMF's GOVERN, MEASURE, and MANAGE subcategories."
   },
   "legal": {
    "name": "Legal & professional services",
@@ -1765,10 +1803,11 @@
    "name": "US federal & FedRAMP-adjacent",
    "frameworks": [
     "nist-800-53",
-    "nist-csf-2"
+    "nist-csf-2",
+    "nist-ai-rmf"
    ],
    "note": "For federal-civilian agencies and cloud providers pursuing FedRAMP, mapped against NIST 800-53 as a curated data-protection subset. Sentinel deepens the audit family and Defender for Cloud adds continuous monitoring, all within a government-cloud scope worth confirming when you plan.",
-   "note_detail": "Federal-civilian (FISMA) agencies and SaaS providers pursuing FedRAMP; 800-53 is mapped as a curated data-protection subset. GCC High is assessed against NIST SP 800-53 at FIPS 199 High. Distinct from the DIB/CMMC lens (800-171). Sentinel deepens the AU family (AU-6 automated review and AU-11 organization-defined retention rated Direct) and adds RA-10 threat hunting; check the Azure Government gap list (summary rules, SOC optimization, MDTI matching absent) when scoping. Defender for Cloud brings the CA family in: CA-7 continuous monitoring rated Direct via the dashboard's NIST 800-53 standard, plus CM-8 cloud inventory and SI-7 file integrity monitoring; cloud-resource scope, so verify the Azure Government gaps (CIEM, Data & AI dashboard, several plans absent)."
+   "note_detail": "Federal-civilian (FISMA) agencies and SaaS providers pursuing FedRAMP; 800-53 is mapped as a curated data-protection subset. GCC High is assessed against NIST SP 800-53 at FIPS 199 High. Distinct from the DIB/CMMC lens (800-171). Sentinel deepens the AU family (AU-6 automated review and AU-11 organization-defined retention rated Direct) and adds RA-10 threat hunting; check the Azure Government gap list (summary rules, SOC optimization, MDTI matching absent) when scoping. Defender for Cloud brings the CA family in: CA-7 continuous monitoring rated Direct via the dashboard's NIST 800-53 standard, plus CM-8 cloud inventory and SI-7 file integrity monitoring; cloud-resource scope, so verify the Azure Government gaps (CIEM, Data & AI dashboard, several plans absent). The NIST AI RMF, added in 3.8.0, is the AI risk framework federal agencies and their contractors are pointed to; its rows cover AI inventory, monitoring, disengaging AI apps and agents, and AI incident tracking. Check government availability on each row: Entra Agent ID is stated for GCC only."
   },
   "ms-supplier": {
    "name": "Microsoft suppliers & partners",
@@ -17553,6 +17592,837 @@
    "status": "verified",
    "last_verified": "2026-11-27",
    "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-gv-1-1",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "GOVERN 1.1",
+   "control_domain": "GOVERN",
+   "control_intent": "Understand, manage, and document the legal and regulatory requirements that apply to the organization's AI.",
+   "purview_solution": "Compliance Manager",
+   "also_involves": [],
+   "capability_detail": "Premium AI templates for the NIST AI RMF 1.0, ISO/IEC 42001:2023, ISO/IEC 23894:2023, and the EU AI Act build assessments of improvement actions, track their implementation and testing status, and store the evidence uploaded for each",
+   "how_it_supports": "Gives the requirements register a managed form: each AI framework or law the organization is held to becomes an assessment with owners, status, and evidence. Deciding which laws apply to which AI system is legal work done before the template is chosen.",
+   "config_evidence_example": "Assessments created from the premium AI templates that match the organization's obligations, scoped to the AI services in use",
+   "operational_evidence_example": "Assessment inventory with improvement-action status, exported for the AI governance review",
+   "related_microsoft": [],
+   "external_dependencies": "Legal analysis of the AI laws and regulations that apply; AI obligations register ownership",
+   "legacy_dependencies": "",
+   "coverage": "Evidence Support Only",
+   "confidence": "Medium",
+   "license_requirement": "Compliance Manager: baseline included with Microsoft 365/Office 365 plans; premium regulation templates licensed separately (3 premium templates included at E5/A5/G5)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Compliance Manager: Available in GCC/GCC High/DoD; CMMC templates included by default for government tenants.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/purview/compliance-manager-regulations-list",
+    "https://learn.microsoft.com/purview/compliance-manager-assessments"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e3",
+   "license_band_partial": true
+  },
+  {
+   "id": "airmf-gv-1-6",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "GOVERN 1.6",
+   "control_domain": "GOVERN",
+   "control_intent": "Have mechanisms in place to inventory AI systems, resourced according to the organization's risk priorities.",
+   "purview_solution": "DSPM",
+   "also_involves": [],
+   "capability_detail": "AI observability in Data Security Posture Management inventories the AI apps and agents with activity in the last 30 days, Microsoft and third-party, including agents in Microsoft Agent 365, with how many are high risk, how many had sensitive interactions, and the policies governing each agent",
+   "how_it_supports": "Is an inventory mechanism for the AI the workforce actually uses, kept current from activity rather than from a register someone has to update. It sees AI apps and agents whose interactions reach Purview; models the organization builds and runs elsewhere, and apps with no activity in 30 days, are not on it.",
+   "config_evidence_example": "Data Security Posture Management set up with auditing and analytics on; collection policies for the non-Copilot AI apps in scope",
+   "operational_evidence_example": "AI observability inventory exported each quarter and reconciled to the AI system inventory",
+   "related_microsoft": [
+    {
+     "product": "agent-365",
+     "solution": null,
+     "role": "contributing",
+     "note": "The Agent 365 registry holds the complete agent inventory, including agents without activity (if licensed)"
+    },
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Agents built on Foundry appear in the inventory once their interactions reach Purview"
+    }
+   ],
+   "external_dependencies": "AI system inventory of record, covering systems outside Microsoft 365",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "DSPM: Microsoft 365 E5 or Microsoft Purview Suite (per DSPM get-started documentation; not yet a service-description row)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/purview/data-security-posture-management-learn-about",
+    "https://learn.microsoft.com/purview/ai-agents"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-gv-1-6-entra",
+   "product": "entra",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "GOVERN 1.6",
+   "control_domain": "GOVERN",
+   "control_intent": "Have mechanisms in place to inventory AI systems, resourced according to the organization's risk priorities.",
+   "purview_solution": "Conditional Access & Authentication",
+   "also_involves": [],
+   "capability_detail": "Microsoft Entra Agent ID gives each agent its own identity in the directory, created from an agent identity blueprint, so agent identities can be listed with their blueprint, owner, and assigned permissions",
+   "how_it_supports": "Inventories agents by identity: every agent built on Agent ID is a directory object with the access it holds, which is the record an access review starts from. Agents that authenticate as ordinary app registrations, or run outside Entra, are not on the list, and the identity says nothing about the model or data behind the agent.",
+   "config_evidence_example": "Agents registered with Agent ID through blueprints, each with a named owner",
+   "operational_evidence_example": "Agent identity list with blueprints, owners, and permissions, reconciled to the AI system inventory",
+   "related_microsoft": [
+    {
+     "product": "agent-365",
+     "solution": null,
+     "role": "contributing",
+     "note": "The Agent 365 registry also lists agents that have no Entra identity (if licensed)"
+    }
+   ],
+   "external_dependencies": "AI system inventory of record; migration of legacy app registrations to Agent ID",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Agent identities: Included with Microsoft Entra ID Free (all Microsoft cloud subscriptions).",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Microsoft Entra Agent ID: available in GCC per the Agent 365 service description, which does not state GCC High or DoD availability. Agent 365 met FedRAMP High controls on Oct 1, 2026, with final authorization pending, so confirm agent features per tenant before relying on them in GCC High or DoD.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/entra/agent-id/what-is-microsoft-entra-agent-id",
+    "https://learn.microsoft.com/entra/fundamentals/licensing"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e3",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-gv-1-6-mdc",
+   "product": "defender-cloud",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "GOVERN 1.6",
+   "control_domain": "GOVERN",
+   "control_intent": "Have mechanisms in place to inventory AI systems, resourced according to the organization's risk priorities.",
+   "purview_solution": "Defender CSPM",
+   "also_involves": [],
+   "capability_detail": "AI security posture management discovers deployed AI workloads in Azure OpenAI, Azure AI Foundry, Azure Machine Learning, Amazon Bedrock, and Google Vertex AI into an AI bill of materials: application components, data, and AI artifacts from code to cloud",
+   "how_it_supports": "Inventories the AI systems the organization hosts in its connected clouds automatically, which is the part a hand-kept register misses first. AI running on-premises or in unconnected clouds, and AI used as a SaaS app, stays out of it. Since July 1, 2026, discovering Foundry and third-party cloud agents needs Agent 365 rather than Defender CSPM.",
+   "config_evidence_example": "Defender CSPM on for the subscriptions and AWS or GCP connectors that host AI workloads",
+   "operational_evidence_example": "AI bill of materials export reconciled to the AI system inventory",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Foundry accounts and projects appear in the AI bill of materials"
+    },
+    {
+     "product": "agent-365",
+     "solution": null,
+     "role": "contributing",
+     "note": "Agent discovery and posture for Foundry and third-party cloud agents need an Agent 365 license since July 1, 2026"
+    }
+   ],
+   "external_dependencies": "AI system inventory of record for AI outside the connected clouds",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Defender CSPM: consumption-priced per billable resource per month. It protects all multicloud workloads but bills only on servers, storage accounts, databases (OSS/SQL incl. servers-on-machines), and serverless resources (conversion ratios apply). 30-day free trial on first enablement; a 1-year pre-purchase plan (Commit Units) discounts up to 22%.",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Defender for AI Services and AI security posture management (Defender CSPM) are GA in Azure Government. Suspicious prompt evidence, the Data & AI security dashboard, and DevOps security, which scans code and infrastructure as code, are not available there.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/azure/defender-for-cloud/ai-security-posture"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-gv-1-6-defender",
+   "product": "defender-xdr",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "GOVERN 1.6",
+   "control_domain": "GOVERN",
+   "control_intent": "Have mechanisms in place to inventory AI systems, resourced according to the organization's risk priorities.",
+   "purview_solution": "Defender for Cloud Apps",
+   "also_involves": [],
+   "capability_detail": "Cloud Discovery filters the Generative AI category of the cloud app catalog, which holds more than a thousand generative AI apps, to show which ones users reach from managed devices and network traffic, and discovery policies alert when a new one appears",
+   "how_it_supports": "Inventories the third-party AI apps in use, including the ones nobody approved, which no internal register can list. It sees SaaS AI apps reached through the traffic it collects; AI built in-house and AI reached from unmanaged networks are outside it.",
+   "config_evidence_example": "Cloud Discovery fed by Defender for Endpoint or log collectors; discovery policy alerting on new generative AI apps",
+   "operational_evidence_example": "Discovered generative AI apps with users and traffic volume, reconciled to the AI system inventory",
+   "related_microsoft": [],
+   "external_dependencies": "AI system inventory of record for in-house AI",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Defender for Cloud Apps: standalone or included in Enterprise Mobility + Security E5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security)/EDU/GOV/FLW, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/F5/G5 Information Protection and Governance. Conditional Access App Control additionally requires Microsoft Entra ID P1 licensing.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Defender for Cloud Apps: available in GCC, GCC High, and DoD as dedicated gov offerings (commercial-tenant MDCA must transition to the GCC version for gov eligibility).",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/security/security-for-ai/discover",
+    "https://learn.microsoft.com/defender-cloud-apps/governance-discovery"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-gv-6-1-defender",
+   "product": "defender-xdr",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "GOVERN 6.1",
+   "control_domain": "GOVERN",
+   "control_intent": "Have policies and procedures that address the AI risks of third-party entities, including the risk of infringing a third party's intellectual property or other rights.",
+   "purview_solution": "Defender for Cloud Apps",
+   "also_involves": [],
+   "capability_detail": "The cloud app catalog gives each generative AI app a risk score built from more than 90 security, compliance, and legal risk factors, with the score's weights customizable",
+   "how_it_supports": "Supplies evidence for the third-party AI procedure: a consistent security, compliance, and legal profile of each AI SaaS supplier to judge it on. The procedure, the contract terms, intellectual property risk, and the supplier's own AI practices are assessed outside the score.",
+   "config_evidence_example": "Risk score weights reviewed for the organization; generative AI category reviewed before an app is sanctioned",
+   "operational_evidence_example": "Cloud app catalog risk profile exported into the third-party AI assessment",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Models obtained through Foundry come from Microsoft and other model providers; their risk is assessed outside the catalog"
+    }
+   ],
+   "external_dependencies": "Third-party AI risk policy; supplier assessment and contract review",
+   "legacy_dependencies": "",
+   "coverage": "Evidence Support Only",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Defender for Cloud Apps: standalone or included in Enterprise Mobility + Security E5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security)/EDU/GOV/FLW, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/F5/G5 Information Protection and Governance. Conditional Access App Control additionally requires Microsoft Entra ID P1 licensing.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Defender for Cloud Apps: available in GCC, GCC High, and DoD as dedicated gov offerings (commercial-tenant MDCA must transition to the GCC version for gov eligibility).",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/defender-cloud-apps/risk-score"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-gv-boundary",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "GOVERN 1.2–1.5, 1.7, 2.1–5.2, 6.2",
+   "control_domain": "GOVERN",
+   "control_intent": "Set AI risk policy, risk tolerance, and periodic review; decommission AI systems safely; assign roles, training, and executive accountability; bring diverse perspectives and human-AI oversight roles into decisions; build a risk-aware culture with testing and incident sharing; engage external AI actors; and plan contingencies for high-risk third-party AI.",
+   "purview_solution": "None (boundary row)",
+   "also_involves": [],
+   "capability_detail": "n/a",
+   "how_it_supports": "Deliberate boundary row kept coarse (uniform verdict across the subcategories): these are governance outcomes set by policy, people, and culture. No mapped product performs them; Compliance Manager can track the actions, which GOVERN 1.1 already covers.",
+   "config_evidence_example": "n/a",
+   "operational_evidence_example": "n/a",
+   "related_microsoft": [],
+   "external_dependencies": "AI risk management policy and risk tolerance; AI roles, training, and accountability; stakeholder engagement process; third-party AI contingency plans",
+   "legacy_dependencies": "",
+   "coverage": "Not Covered",
+   "confidence": "High",
+   "license_requirement": "n/a",
+   "licensing_model": "n/a",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "na",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mp-boundary",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MAP 1.1–5.2",
+   "control_domain": "MAP",
+   "control_intent": "Establish each AI system's context, purpose, users, and risk tolerance; categorize it; weigh its benefits and costs; map the risks of its components, including third-party data and software; and characterize its impacts on people, organizations, and society.",
+   "purview_solution": "None (boundary row)",
+   "also_involves": [],
+   "capability_detail": "n/a",
+   "how_it_supports": "Deliberate boundary row covering the whole function: mapping is a judgment about what an AI system is for and whom it affects. No mapped product performs it. The inventories under GOVERN 1.6 and the posture findings under MEASURE 2.7 are inputs to MAP 4, not the mapping itself.",
+   "config_evidence_example": "n/a",
+   "operational_evidence_example": "n/a",
+   "related_microsoft": [],
+   "external_dependencies": "AI system context and impact assessments; categorization records; component risk mapping",
+   "legacy_dependencies": "",
+   "coverage": "Not Covered",
+   "confidence": "High",
+   "license_requirement": "n/a",
+   "licensing_model": "n/a",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "na",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-ms-2-4-mdc",
+   "product": "defender-cloud",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MEASURE 2.4",
+   "control_domain": "MEASURE",
+   "control_intent": "Monitor the functionality and behavior of the AI system and its components in production.",
+   "purview_solution": "Workload Protection Plans",
+   "also_involves": [],
+   "capability_detail": "Defender for AI Services monitors Azure OpenAI and Azure AI model inference deployments in real time, using Azure AI Content Safety Prompt Shields and Microsoft threat intelligence, and alerts on jailbreak attempts, data leakage, data poisoning, and credential theft. Text only: image and audio are not scanned",
+   "how_it_supports": "Monitors the security behavior of AI systems in production for workloads hosted in Azure, with no detection engineering of the organization's own. Accuracy, drift, and harmful output that is not an attack are measured by the AI platform's evaluation tooling, not here.",
+   "config_evidence_example": "Defender for AI Services on for every subscription with AI deployments in scope; suspicious prompt evidence enabled",
+   "operational_evidence_example": "AI alert history by deployment; triage and resolution record for each alert",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Model deployments in Foundry are the resources monitored"
+    }
+   ],
+   "external_dependencies": "Model quality and drift monitoring in production",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Consumption-priced per protected resource, metered by plan: Defender for Storage per storage account/month plus per-transaction overage above 73M/month and per-GB malware scanning; Defender for Databases per database server (Cosmos DB per provisioned RU); Defender for Containers per vCore of Kubernetes worker nodes (includes a monthly image-scan allowance); Defender for App Service per app instance; Defender for Key Vault per vault/month; Defender for Resource Manager per subscription/month; Defender for APIs by call-volume plan tier (Plans 1–5); AI Services per 1K tokens. 30-day free trial on first enablement (malware scanning excluded).",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Defender for AI Services and AI security posture management (Defender CSPM) are GA in Azure Government. Suspicious prompt evidence, the Data & AI security dashboard, and DevOps security, which scans code and infrastructure as code, are not available there.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/azure/defender-for-cloud/ai-threat-protection"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-ms-2-4-sentinel",
+   "product": "sentinel",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MEASURE 2.4",
+   "control_domain": "MEASURE",
+   "control_intent": "Monitor the functionality and behavior of the AI system and its components in production.",
+   "purview_solution": "Analytics Rules & Detections",
+   "also_involves": [],
+   "capability_detail": "Defender for Cloud AI alerts and Defender for Cloud Apps alerts ingest free; the Microsoft Copilot connector brings Copilot and other AI audit records into the CopilotActivity table, where scheduled analytics rules correlate AI activity with sign-in, endpoint, and other security data",
+   "how_it_supports": "Watches AI use in production across products: an AI alert is read alongside the same user's other activity, and rules over AI audit records catch patterns no single product alerts on. It monitors security behavior; whether the AI system performs as intended is measured elsewhere.",
+   "config_evidence_example": "Microsoft Copilot and Defender connectors enabled; analytics rules over CopilotActivity and SecurityAlert",
+   "operational_evidence_example": "Analytics rule inventory for AI activity; incidents raised by those rules with their resolution",
+   "related_microsoft": [
+    {
+     "product": "defender-cloud",
+     "solution": "Workload Protection Plans",
+     "role": "contributing",
+     "note": "Defender for AI Services supplies the AI threat alerts"
+    },
+    {
+     "product": "purview",
+     "solution": "Audit",
+     "role": "contributing",
+     "note": "Purview Audit is the source of the AI interaction records"
+    }
+   ],
+   "external_dependencies": "Detection engineering for AI-specific patterns; AI performance monitoring",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Sentinel is consumption-priced on data ingestion (no per-user license): pay-as-you-go per GB into the analytics tier, or commitment tiers from 100 GB/day at discounted effective rates; simplified pricing combines Log Analytics + Sentinel meters. A 50 GB/day commitment tier launched Oct 1, 2025 and remains in public preview: its promotional pricing was extended through Dec 31, 2026, and customers who sign up in that window lock in the discounted rate through Mar 31, 2027. Free data sources: Office 365 audit activity (SharePoint/Exchange/Teams), Azure Activity, and all Microsoft Defender security alerts/incidents ingest at no charge. Microsoft 365 E7/E5/A5/F5/G5 and their Security counterparts additionally get a data grant of up to 5 MB/user/day covering Entra ID sign-in/audit logs, Defender for Cloud Apps shadow-IT discovery, Purview Information Protection logs, and Defender XDR advanced-hunting tables; the grant requires an Enterprise, Enterprise Subscription, or CSP agreement, and raw Microsoft logs beyond it are paid ingestion.",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Sentinel in the Defender portal: all generally-available unified-SecOps features are supported in GCC, GCC High, and DoD (portal URLs security.microsoft.us / security.apps.mil); preview features are commercial-cloud only; in GCC, advanced-hunting queries spanning both Sentinel and Defender XDR tables are not supported.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/azure/azure-monitor/reference/tables/copilotactivity",
+    "https://learn.microsoft.com/azure/sentinel/billing",
+    "https://learn.microsoft.com/azure/sentinel/threat-detection"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-ms-2-4",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MEASURE 2.4",
+   "control_domain": "MEASURE",
+   "control_intent": "Monitor the functionality and behavior of the AI system and its components in production.",
+   "purview_solution": "Communication Compliance",
+   "also_involves": [],
+   "capability_detail": "Communication Compliance policies on generative AI locations review prompts and responses in Microsoft 365 Copilot and Copilot Chat, Copilot Studio agents, and connected AI apps for sensitive information, Prompt Shields matches, protected material, and inappropriate content, with reviewer remediation. Interactions outside Microsoft 365 Copilot are reviewed under pay-as-you-go billing",
+   "how_it_supports": "Monitors what an AI system actually says in production, not just who attacks it: responses carrying protected material or inappropriate content reach a reviewer, with users pseudonymized by default. It reviews matched interactions after the fact; systematic accuracy and reliability measurement is outside it.",
+   "config_evidence_example": "Detect Microsoft Copilot interactions policy, scoped to the users of the AI systems in scope",
+   "operational_evidence_example": "Policy matches on AI responses and the remediation recorded for each over the review period",
+   "related_microsoft": [],
+   "external_dependencies": "AI output quality evaluation; reviewer staffing and escalation",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Communication Compliance: Microsoft 365 E5/A5/G5, Office 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Insider Risk Management",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Communication Compliance core: Available in GCC High.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/purview/communication-compliance-copilot"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-ms-2-7-mdc",
+   "product": "defender-cloud",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MEASURE 2.7",
+   "control_domain": "MEASURE",
+   "control_intent": "Evaluate and document the security and resilience of the AI system.",
+   "purview_solution": "Defender CSPM",
+   "also_involves": [],
+   "capability_detail": "AI security posture management assesses AI workloads and issues recommendations on identity, data security, and internet exposure, and attack path analysis follows how an attacker could reach grounding or fine-tuning data through them, across Azure, AWS, and GCP",
+   "how_it_supports": "Evaluates the cloud security of AI workloads continuously and documents it as findings with severity and remediation, which is the infrastructure half of a security evaluation. Model-level testing such as red teaming, adversarial robustness, and resilience under failure is outside it.",
+   "config_evidence_example": "Defender CSPM on for the subscriptions and connectors hosting AI workloads; AI recommendations triaged into the remediation process",
+   "operational_evidence_example": "AI security recommendations and attack paths with remediation status, attached to the AI system's security evaluation",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Foundry resources are among the workloads assessed"
+    }
+   ],
+   "external_dependencies": "AI red-teaming and adversarial testing; resilience testing",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Defender CSPM: consumption-priced per billable resource per month. It protects all multicloud workloads but bills only on servers, storage accounts, databases (OSS/SQL incl. servers-on-machines), and serverless resources (conversion ratios apply). 30-day free trial on first enablement; a 1-year pre-purchase plan (Commit Units) discounts up to 22%.",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Defender for AI Services and AI security posture management (Defender CSPM) are GA in Azure Government. Suspicious prompt evidence, the Data & AI security dashboard, and DevOps security, which scans code and infrastructure as code, are not available there.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/azure/defender-for-cloud/ai-security-posture"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-ms-2-10",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MEASURE 2.10",
+   "control_domain": "MEASURE",
+   "control_intent": "Examine and document the privacy risk of the AI system.",
+   "purview_solution": "DSPM",
+   "also_involves": [],
+   "capability_detail": "Data risk assessments in Data Security Posture Management find sensitive content that is overshared in the locations AI draws on, with default and custom assessments and remediation such as removing sharing links, and AI observability counts the sensitive interactions of each AI app and agent",
+   "how_it_supports": "Examines the data-exposure part of privacy risk for AI grounded in Microsoft 365 content: what sensitive data an AI system could surface and to whom, and what sensitive data people are putting into AI. Privacy risk that comes from the model itself, such as memorization or inference about individuals, is assessed outside it.",
+   "config_evidence_example": "Default data risk assessment run for the locations Copilot grounds on; custom assessments for the most sensitive sites",
+   "operational_evidence_example": "Data risk assessment results with remediation taken; sensitive interactions per AI app over the review period",
+   "related_microsoft": [
+    {
+     "product": "priva",
+     "solution": null,
+     "role": "contributing",
+     "note": "Privacy impact assessments for AI systems are a Priva or privacy-office activity"
+    }
+   ],
+   "external_dependencies": "AI privacy impact assessment; privacy review of training data",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "DSPM: Microsoft 365 E5 or Microsoft Purview Suite (per DSPM get-started documentation; not yet a service-description row)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/purview/data-security-posture-management-learn-about"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-ms-3-1",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MEASURE 3.1",
+   "control_domain": "MEASURE",
+   "control_intent": "Have approaches, people, and documentation in place to regularly identify and track existing, unanticipated, and emergent AI risks in deployed contexts.",
+   "purview_solution": "Insider Risk Management",
+   "also_involves": [],
+   "capability_detail": "The Risky AI usage policy template scores prompts and responses containing sensitive information in Microsoft 365 Copilot, Microsoft Copilot, and agents, and browsing to generative AI sites, which needs the Insider Risk browser extension; detections feed Adaptive Protection. Some generative AI indicators are pay-as-you-go",
+   "how_it_supports": "Tracks one emergent AI risk over time, people's risky use of AI in the deployed environment, and ranks it by user so the trend is visible. Risks that come from the AI system itself, such as degrading performance or new failure modes, are tracked elsewhere.",
+   "config_evidence_example": "Risky AI usage policy enabled with browsing indicators; Insider Risk extension deployed to Edge or the Purview extension to Chrome",
+   "operational_evidence_example": "Risky AI usage alerts and cases over time, reported to the AI risk register",
+   "related_microsoft": [],
+   "external_dependencies": "AI risk register with a tracking cadence; performance and failure tracking for each AI system",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Insider Risk Management: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Insider Risk Management",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "IRM core policies (data theft by departing users, general data leaks, forensic evidence): Available in GCC High; analytics and several policy templates in preview/development.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/purview/insider-risk-management-policy-templates"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-ms-boundary",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MEASURE 1.1–1.3, 2.1–2.3, 2.5, 2.6, 2.8, 2.9, 2.11–2.13, 3.2, 3.3, 4.1–4.3",
+   "control_domain": "MEASURE",
+   "control_intent": "Choose and apply metrics and independent assessment; test, evaluate, verify, and validate AI systems for performance, validity, reliability, safety, transparency, explainability, fairness, and environmental impact; track risks that are hard to measure; give users a way to report problems and appeal; and gather feedback on whether measurement works.",
+   "purview_solution": "None (boundary row)",
+   "also_involves": [],
+   "capability_detail": "n/a",
+   "how_it_supports": "Deliberate boundary row kept coarse (uniform verdict across the subcategories): testing, evaluation, verification, and validation of AI systems are done with model evaluation tooling and expert review. No mapped product performs them; the security, privacy, and monitoring slices that a product does carry are mapped separately under MEASURE 2.4, 2.7, 2.10, and 3.1.",
+   "config_evidence_example": "n/a",
+   "operational_evidence_example": "n/a",
+   "related_microsoft": [],
+   "external_dependencies": "AI evaluation and validation program; fairness and explainability testing; user feedback and appeal process",
+   "legacy_dependencies": "",
+   "coverage": "Not Covered",
+   "confidence": "High",
+   "license_requirement": "n/a",
+   "licensing_model": "n/a",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "na",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mg-2-4-defender",
+   "product": "defender-xdr",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 2.4",
+   "control_domain": "MANAGE",
+   "control_intent": "Have mechanisms in place and applied, with responsibilities assigned and understood, to supersede, disengage, or deactivate AI systems whose performance or outcomes are inconsistent with intended use.",
+   "purview_solution": "Defender for Cloud Apps",
+   "also_involves": [],
+   "capability_detail": "Marking a generative AI app Unsanctioned blocks it on devices onboarded to Defender for Endpoint, scoped to device groups if needed, or warns and educates users instead; Zscaler, iboss, and other integrated gateways enforce the same block",
+   "how_it_supports": "Is a disengage mechanism for third-party AI apps: one decision takes an AI app out of use across managed devices. It cannot switch off AI the organization runs itself, and devices off the managed estate are not covered.",
+   "config_evidence_example": "Defender for Endpoint network protection on; a documented decision path for unsanctioning an AI app",
+   "operational_evidence_example": "Unsanctioned AI app list with the date and reason for each decision; block events",
+   "related_microsoft": [],
+   "external_dependencies": "Shutdown procedure for in-house AI systems; owner for each AI system",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Defender for Cloud Apps: standalone or included in Enterprise Mobility + Security E5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security)/EDU/GOV/FLW, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/F5/G5 Information Protection and Governance. Conditional Access App Control additionally requires Microsoft Entra ID P1 licensing.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Defender for Cloud Apps: available in GCC, GCC High, and DoD as dedicated gov offerings (commercial-tenant MDCA must transition to the GCC version for gov eligibility).",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/defender-cloud-apps/governance-discovery",
+    "https://learn.microsoft.com/defender-cloud-apps/mde-govern"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mg-2-4-entra",
+   "product": "entra",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 2.4",
+   "control_domain": "MANAGE",
+   "control_intent": "Have mechanisms in place and applied, with responsibilities assigned and understood, to supersede, disengage, or deactivate AI systems whose performance or outcomes are inconsistent with intended use.",
+   "purview_solution": "Conditional Access & Authentication",
+   "also_involves": [],
+   "capability_detail": "Conditional Access for agents evaluates agent identities like users: a policy can block every agent outside an approved blueprint, or block agents identified as high risk, from the resources Entra protects",
+   "how_it_supports": "Is a disengage mechanism for agents: an agent behaving outside its intended use can be cut off from data and services by policy, without touching its code. Agents without an Agent ID identity are out of its reach, and blocking access stops the agent acting, not the model behind it.",
+   "config_evidence_example": "Conditional Access policies targeting agent identities, first in report-only mode; a documented decision path for blocking an agent",
+   "operational_evidence_example": "Conditional Access policies for agents with sign-in logs showing blocked agent access",
+   "related_microsoft": [
+    {
+     "product": "agent-365",
+     "solution": null,
+     "role": "contributing",
+     "note": "Conditional Access for agents needs an Agent 365 license, or Microsoft 365 E7"
+    }
+   ],
+   "external_dependencies": "Shutdown procedure for each agent; owner for each agent",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Conditional Access for agents through Microsoft Entra Agent ID: Microsoft 365 E7 (which includes Microsoft Agent 365 and Microsoft Entra Suite), or a Microsoft Agent 365 license paired with at least Microsoft Entra ID P1 or Microsoft 365 E3; agent risk-based policies need Microsoft Entra ID P2 or Microsoft 365 E5 with Agent 365. Agent 365 is an add-on to Microsoft 365 E5/A5 and Business Premium, or to Microsoft Defender Suite with Microsoft Purview Suite.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Microsoft Entra Agent ID: available in GCC per the Agent 365 service description, which does not state GCC High or DoD availability. Agent 365 met FedRAMP High controls on Oct 1, 2026, with final authorization pending, so confirm agent features per tenant before relying on them in GCC High or DoD.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+    "https://learn.microsoft.com/entra/fundamentals/licensing"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "addon",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mg-3-1",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 3.1",
+   "control_domain": "MANAGE",
+   "control_intent": "Monitor the AI risks and benefits of third-party resources regularly, and apply and document risk controls.",
+   "purview_solution": "Data Loss Prevention",
+   "also_involves": [],
+   "capability_detail": "DLP policies on the Microsoft Copilot location stop Copilot from answering prompts that contain chosen sensitive information types and from processing files and emails with chosen sensitivity labels; Endpoint DLP warns or blocks users pasting or uploading sensitive content to third-party generative AI sites",
+   "how_it_supports": "Applies a documented data control to the third-party AI the workforce uses, Microsoft Copilot and generative AI websites alike, and records every match. Monitoring the supplier's benefits and other risks, such as model changes, is done in supplier management.",
+   "config_evidence_example": "DLP policy on the Microsoft Copilot location for the most sensitive labels and information types; Endpoint DLP rule for the generative AI site group, first in simulation",
+   "operational_evidence_example": "DLP match and override records for Copilot and generative AI sites from Activity explorer",
+   "related_microsoft": [],
+   "external_dependencies": "Third-party AI supplier monitoring; user guidance on approved AI use",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "High",
+   "license_requirement": "DLP for Microsoft Copilot and Copilot Chat: DLP that safeguards prompts is available to every user of Microsoft Copilot and Copilot Chat, Business and Enterprise plans included; DLP that restricts Copilot from processing files and emails needs Microsoft 365 E5/A5, Office 365 E5/A5, Microsoft Purview Suite/EDU/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5 Information Protection and Governance; Endpoint DLP: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance (no Office 365 path; Endpoint DLP is Microsoft 365 only)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Endpoint DLP, Teams DLP, and on-premises scanner: Available in GCC/GCC High/DoD (Purview GCC High deployment guide).",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+    "https://learn.microsoft.com/purview/endpoint-dlp-learn-about"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e3",
+   "license_band_partial": true
+  },
+  {
+   "id": "airmf-mg-3-2-mdc",
+   "product": "defender-cloud",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 3.2",
+   "control_domain": "MANAGE",
+   "control_intent": "Monitor the pre-trained models used for development as part of the AI system's regular monitoring and maintenance.",
+   "purview_solution": "Defender CSPM",
+   "also_involves": [],
+   "capability_detail": "The AI bill of materials lists the models deployed in the connected clouds, and Defender CSPM finds vulnerable generative AI libraries such as TensorFlow, PyTorch, and LangChain in code, infrastructure as code, and container images. AI model scanning, in preview as part of the Defender for AI Services plan, scans models in Azure Machine Learning workspaces and registries for embedded malware, unsafe operators, and exposed secrets",
+   "how_it_supports": "Keeps pre-trained models and the libraries around them under security monitoring: which models are deployed, which dependencies are vulnerable, and, for models in Azure Machine Learning, whether a model file itself is unsafe. Whether a pre-trained model still performs as expected, and its licensing and provenance, are monitored elsewhere.",
+   "config_evidence_example": "Defender CSPM on for the subscriptions hosting AI workloads; code repositories connected; AI model security enabled where Azure Machine Learning registries are in scope",
+   "operational_evidence_example": "Model inventory from the AI bill of materials; library and model-scan findings with remediation dates",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Models deployed through Foundry appear in the AI bill of materials"
+    }
+   ],
+   "external_dependencies": "Model performance monitoring; model provenance and license records",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Defender CSPM: consumption-priced per billable resource per month. It protects all multicloud workloads but bills only on servers, storage accounts, databases (OSS/SQL incl. servers-on-machines), and serverless resources (conversion ratios apply). 30-day free trial on first enablement; a 1-year pre-purchase plan (Commit Units) discounts up to 22%. AI model scanning: Consumption-priced per protected resource, metered by plan: Defender for Storage per storage account/month plus per-transaction overage above 73M/month and per-GB malware scanning; Defender for Databases per database server (Cosmos DB per provisioned RU); Defender for Containers per vCore of Kubernetes worker nodes (includes a monthly image-scan allowance); Defender for App Service per app instance; Defender for Key Vault per vault/month; Defender for Resource Manager per subscription/month; Defender for APIs by call-volume plan tier (Plans 1–5); AI Services per 1K tokens. 30-day free trial on first enablement (malware scanning excluded).",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Defender for AI Services and AI security posture management (Defender CSPM) are GA in Azure Government. Suspicious prompt evidence, the Data & AI security dashboard, and DevOps security, which scans code and infrastructure as code, are not available there.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/azure/defender-for-cloud/ai-security-posture",
+    "https://learn.microsoft.com/azure/defender-for-cloud/ai-model-security"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mg-4-1",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 4.1",
+   "control_domain": "MANAGE",
+   "control_intent": "Implement post-deployment monitoring plans, including ways to capture and evaluate input from users and other AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+   "purview_solution": "Audit",
+   "also_involves": [],
+   "capability_detail": "Audit (Standard) records user interactions with Microsoft Copilot and with custom AI applications built on Microsoft Copilot Studio and Microsoft Foundry: who interacted, when, in which service, which files a response drew on, and whether a policy blocked access. Interactions with non-Microsoft AI applications are recorded under pay-as-you-go billing",
+   "how_it_supports": "Supplies the record post-deployment monitoring and incident response work from: every interaction with the AI systems in its scope is searchable without configuration beyond auditing being on. The monitoring plan, user feedback, appeal, and change management are processes built around it, and Audit (Standard) keeps records for 180 days unless longer retention is licensed.",
+   "config_evidence_example": "Auditing on for the tenant; pay-as-you-go billing enabled where non-Microsoft AI applications are in scope",
+   "operational_evidence_example": "Audit search export of AI interaction records used in a post-deployment review or incident",
+   "related_microsoft": [
+    {
+     "product": "foundry",
+     "solution": null,
+     "role": "contributing",
+     "note": "Interaction records for custom AI applications built on Foundry are included in Audit (Standard)"
+    }
+   ],
+   "external_dependencies": "Post-deployment monitoring plan; user feedback and appeal channels; change management for AI systems",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Audit (Standard): included across Microsoft 365/Office 365 enterprise, government, and business plans (180-day retention)",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Audit (Standard/Premium) incl. 1-year and 10-year retention: Available in GCC High/DoD.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/purview/audit-copilot",
+    "https://learn.microsoft.com/purview/audit-solutions-overview"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e3",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mg-4-1-sentinel",
+   "product": "sentinel",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 4.1",
+   "control_domain": "MANAGE",
+   "control_intent": "Implement post-deployment monitoring plans, including ways to capture and evaluate input from users and other AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+   "purview_solution": "Log Retention & Data Lake",
+   "also_involves": [],
+   "capability_detail": "Brings AI audit records (the CopilotActivity table), AI alerts, and the custom AI application's own logs into one workspace, with analytics-tier retention up to two years and data lake retention up to twelve",
+   "how_it_supports": "Carries the monitoring record for as long as the plan needs it and for AI systems Purview does not see, so incident response and post-deployment reviews can reach back past Audit's default. It holds and queries the data; the plan, and what each AI system logs, are designed elsewhere.",
+   "config_evidence_example": "Microsoft Copilot connector and custom log ingestion for AI applications; table retention set to the monitoring plan",
+   "operational_evidence_example": "Table retention settings for AI log tables; sample query over the oldest retained period",
+   "related_microsoft": [
+    {
+     "product": "purview",
+     "solution": "Audit",
+     "role": "contributing",
+     "note": "Purview Audit generates the AI interaction records Sentinel retains"
+    }
+   ],
+   "external_dependencies": "Post-deployment monitoring plan; logging designed into each custom AI application",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "High",
+   "license_requirement": "Microsoft Sentinel is consumption-priced on data ingestion (no per-user license): pay-as-you-go per GB into the analytics tier, or commitment tiers from 100 GB/day at discounted effective rates; simplified pricing combines Log Analytics + Sentinel meters. A 50 GB/day commitment tier launched Oct 1, 2025 and remains in public preview: its promotional pricing was extended through Dec 31, 2026, and customers who sign up in that window lock in the discounted rate through Mar 31, 2027. Consumption-priced retention: analytics-tier retention beyond the included 90 days is billed per GB (extendable to 2 years); Microsoft Sentinel data lake total retention up to 12 years is billed per compressed GB/month (6:1 compression assumption) plus per-GB query/processing meters when archived data is scanned. These are the meters behind 12-month (PCI DSS) and multi-year (CMMC/800-53) retention mandates.",
+   "licensing_model": "consumption",
+   "cloud_availability_note": "Sentinel in the Defender portal: all generally-available unified-SecOps features are supported in GCC, GCC High, and DoD (portal URLs security.microsoft.us / security.apps.mil); preview features are commercial-cloud only; in GCC, advanced-hunting queries spanning both Sentinel and Defender XDR tables are not supported.",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/azure/azure-monitor/reference/tables/copilotactivity",
+    "https://learn.microsoft.com/azure/sentinel/manage-table-tiers-retention"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "consumption",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mg-4-3-defender",
+   "product": "defender-xdr",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 4.3",
+   "control_domain": "MANAGE",
+   "control_intent": "Communicate incidents and errors to relevant AI actors, including affected communities, and follow and document processes for tracking, responding to, and recovering from them.",
+   "purview_solution": "Defender for Cloud Apps",
+   "also_involves": [],
+   "capability_detail": "Defender for Cloud Apps raises dedicated detections for suspicious Microsoft Copilot interactions, such as sensitive data reached through Copilot from a risky IP address, and these correlate in the Defender portal into incidents with Defender for AI Services alerts and the organization's other alerts, each with a status, owner, and activity log",
+   "how_it_supports": "Gives AI security incidents a tracked, documented response: each incident has an owner, a status, and a record of what was done. Errors that are not security events, such as a wrong or harmful output, raise nothing here, and communicating with affected people is the organization's own process.",
+   "config_evidence_example": "Defender for Cloud Apps connected to Microsoft 365; AI-related incidents tagged and assigned in the Defender portal",
+   "operational_evidence_example": "AI-related incident records with status history and resolution, linked to the communications sent",
+   "related_microsoft": [
+    {
+     "product": "defender-cloud",
+     "solution": "Workload Protection Plans",
+     "role": "contributing",
+     "note": "Defender for AI Services alerts for Azure-hosted AI workloads correlate into the same incidents"
+    }
+   ],
+   "external_dependencies": "AI incident communication plan; process for AI errors that are not security incidents",
+   "legacy_dependencies": "",
+   "coverage": "Partial Support",
+   "confidence": "Medium",
+   "license_requirement": "Microsoft Defender for Cloud Apps: standalone or included in Enterprise Mobility + Security E5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security)/EDU/GOV/FLW, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/F5/G5 Information Protection and Governance. Conditional Access App Control additionally requires Microsoft Entra ID P1 licensing.",
+   "licensing_model": "per_user",
+   "cloud_availability_note": "Defender for Cloud Apps: available in GCC, GCC High, and DoD as dedicated gov offerings (commercial-tenant MDCA must transition to the GCC version for gov eligibility).",
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://learn.microsoft.com/security/security-for-ai/protect",
+    "https://learn.microsoft.com/defender-xdr/investigate-incidents"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "e5",
+   "license_band_partial": false
+  },
+  {
+   "id": "airmf-mg-boundary",
+   "product": "purview",
+   "framework": "nist-ai-rmf",
+   "framework_version": "1.0",
+   "control_ref": "MANAGE 1.1–1.4, 2.1–2.3, 4.2",
+   "control_domain": "MANAGE",
+   "control_intent": "Decide whether each AI system should proceed; prioritize, plan, and document responses to AI risks and residual risk; weigh resources and non-AI alternatives; sustain the value of deployed AI; respond to previously unknown risks; and build continual improvement into AI system updates.",
+   "purview_solution": "None (boundary row)",
+   "also_involves": [],
+   "capability_detail": "n/a",
+   "how_it_supports": "Deliberate boundary row kept coarse (uniform verdict across the subcategories): risk treatment decisions and continual improvement are management decisions. No mapped product makes them; the mechanisms a product supplies are mapped separately under MANAGE 2.4, 3.1, 3.2, 4.1, and 4.3.",
+   "config_evidence_example": "n/a",
+   "operational_evidence_example": "n/a",
+   "related_microsoft": [],
+   "external_dependencies": "AI risk treatment plans and go or no-go decisions; residual risk records; continual improvement process",
+   "legacy_dependencies": "",
+   "coverage": "Not Covered",
+   "confidence": "High",
+   "license_requirement": "n/a",
+   "licensing_model": "n/a",
+   "cloud_availability_note": null,
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+   ],
+   "status": "verified",
+   "last_verified": "2026-11-29",
+   "license_band": "na",
    "license_band_partial": false
   }
  ]
